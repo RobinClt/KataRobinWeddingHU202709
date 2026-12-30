@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Robin &amp; Kata | 18 September 2027</title>
+<title>Kata &amp; Robin | 18 September 2027</title>
 <style>
 :root{--paper:#faf3e9;--ink:#39362b;--rust:#aa4518;--olive:#58603f;--line:#dbcbb8;--wine:#712f34}
 *{box-sizing:border-box}
@@ -167,18 +167,26 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
   .sights{grid-template-columns:1fr}
   .sights img{aspect-ratio:16/9}
 }
+.languages button[lang="fr"]::before,.languages button[lang="hu"]::before{
+  content:"";width:21px;height:14px;margin-right:5px;border-radius:1px;
+  box-shadow:0 0 0 1px #392d211c;
+}
+.languages button[lang="fr"]::before{background:linear-gradient(to right,#002395 33.333%,white 33.333% 66.667%,#ed2939 66.667%)}
+.languages button[lang="hu"]::before{background:linear-gradient(#ce2939 33.333%,white 33.333% 66.667%,#477050 66.667%)}
+@media(max-width:360px){.languages button{padding-inline:3px;min-width:34px}}
+#food .tastes,#wines .tastes{margin:22px 0}
 </style>
 </head>
 <body>
 <nav>
-<a class="brand" href="#">R &amp; K</a>
+<a class="brand" href="#">K &amp; R</a>
 <button id="toggle" aria-expanded="false" aria-controls="links"><span data-t="menu"></span><i></i></button>
 <div id="links"><a href="#wedding" data-t="wedding"></a><a href="#rsvp">RSVP</a><a href="#travel" data-t="travel"></a></div>
 <span class="languages"><button lang="en" aria-label="English">EN</button><button lang="fr" aria-label="Français">FR</button><button lang="hu" aria-label="Magyar">HU</button></span>
 </nav>
 <header>
 <div class="eyebrow" data-t="save"></div>
-<h1>Robin <i>&amp;</i> Kata</h1>
+<h1>Kata <i>&amp;</i> Robin</h1>
 <p class="subtitle" data-t="celebrate"></p>
 <p class="date" data-t="date"></p>
 <p class="place" data-t="place"></p>
@@ -186,13 +194,13 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 <a class="button" href="#wedding" data-t="discover"></a>
 </header>
 <main>
-<details id="wedding"><summary data-t="wedding"></summary>
+<details id="wedding" name="main-sections"><summary data-t="wedding"></summary>
 <div class="celebration"><p class="story" data-t="story"></p>
 <p data-t="intro"></p>
 <div class="photos portraits">
-  <button type="button"><img loading="lazy" src="moment3.webp" width="1080" height="1440" data-alt="bench" alt="Robin &amp; Kata"></button>
-  <button type="button"><img loading="lazy" src="moment0.webp" width="1440" height="955" data-alt="kiss" alt="Robin &amp; Kata"></button>
-  <button type="button"><img loading="lazy" src="moment4.webp" width="1080" height="1440" data-alt="lane" alt="Robin &amp; Kata"></button>
+  <button type="button"><img loading="lazy" src="moment3.webp" width="1080" height="1440" data-alt="bench" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="moment0.webp" width="1440" height="955" data-alt="kiss" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="moment4.webp" width="1080" height="1440" data-alt="lane" alt="Kata &amp; Robin"></button>
 </div>
 <div class="grid">
 <article><h3 data-t="when"></h3><span data-t="date"></span></article>
@@ -201,35 +209,35 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 </div>
 
 <div class="photos">
-  <button type="button"><img loading="lazy" src="moment1.webp" width="1440" height="1152" data-alt="hall" alt="Robin &amp; Kata"></button>
-  <button type="button"><img loading="lazy" src="moment2.webp" width="1440" height="1151" data-alt="sign" alt="Robin &amp; Kata"></button>
+  <button type="button"><img loading="lazy" src="moment1.webp" width="1440" height="1152" data-alt="hall" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="moment2.webp" width="1440" height="1151" data-alt="sign" alt="Kata &amp; Robin"></button>
 </div>
 </div>
 </details>
-<details id="rsvp"><summary>RSVP</summary>
+<details id="rsvp" name="main-sections"><summary>RSVP</summary>
 <div id="reply"></div>
 </details>
-<details id="travel"><summary data-t="travel"></summary>
-<details id="flight"><summary data-t="flight"></summary>
+<details id="travel" name="main-sections"><summary data-t="travel"></summary>
+<details id="flight" name="guide-topics"><summary data-t="flight"></summary>
 <p data-t="flightText"></p><a href="https://www.bud.hu/en">Budapest Airport</a> · <a href="https://www.mavcsoport.hu/en">MÁV</a>
 </details>
-<details id="airport"><summary data-t="airport"></summary>
+<details id="airport" name="guide-topics"><summary data-t="airport"></summary>
 <p data-t="airportText"></p><a href="https://bkk.hu/en/travel-information/airport-express/">100E Airport Express</a>
 </details>
-<details id="transport"><summary data-t="transport"></summary>
+<details id="transport" name="guide-topics"><summary data-t="transport"></summary>
 <p data-t="transportText"></p><a href="https://bkk.hu/en/">BKK · BudapestGO</a>
 </details>
-<details id="stay"><summary data-t="stay"></summary>
+<details id="stay" name="guide-topics"><summary data-t="stay"></summary>
 <p data-t="stayText"></p>
 </details>
-<details id="tips"><summary data-t="tips"></summary>
+<details id="tips" name="guide-topics"><summary data-t="tips"></summary>
 <p data-t="tipsText"></p>
 </details>
 <p class="eyebrow" id="explore" data-t="explore"></p>
-<details id="facts"><summary data-t="facts"></summary>
+<details id="facts" name="guide-topics"><summary data-t="facts"></summary>
 <p data-t="factsText"></p>
 </details>
-<details id="landmarks"><summary data-t="walk"></summary>
+<details id="landmarks" name="guide-topics"><summary data-t="walk"></summary>
 <div class="photos sights" style="--columns:3">
 <figure><button type="button"><img loading="lazy" src="hu7.webp" data-alt="parliament" alt="parliament"></button>
 <figcaption><strong data-t="parliament">parliament</strong>
@@ -246,7 +254,7 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Hal%C3%A1szb%C3%A1stya%20Budapest%2C%20Hungary" data-t="bastion"></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Citadella%20Budapest%2C%20Hungary" data-t="citadel"></a></div>
 </details>
-<details id="food"><summary data-t="food"></summary>
+<details id="food" name="guide-topics"><summary data-t="food"></summary>
 <div class="photos sights" style="--columns:3">
 <figure><button type="button"><img loading="lazy" src="hu0.webp"  alt="Gulyás"></button>
 <figcaption><strong >Gulyás</strong>
@@ -259,10 +267,22 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 <a href="https://commons.wikimedia.org/wiki/File:White_wine_spritzer.jpg">André Hofmeister</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></figcaption></figure></div><div class="tastes">
 <div><h4 data-t="eat"></h4><p data-t="eatText"></p></div>
 <div><h4 data-t="drink"></h4><p data-t="drinkText"></p></div>
+<div><h4>Pálinka</h4><p data-t="palinka"></p></div>
+<div><h4>Unicum</h4><p data-t="unicum"></p></div>
 </div>
 
 </details>
-<details id="history"><summary data-t="history"></summary>
+<details id="wines" name="guide-topics">
+<summary data-t="wines"></summary>
+<div class="tastes">
+<div><h4>Tokaji Furmint</h4><p data-t="furmint"></p></div>
+<div><h4>Egri Bikavér</h4><p data-t="bikaver"></p></div>
+<div><h4>Balatoni Olaszrizling</h4><p data-t="olasz"></p></div>
+<div><h4>Tokaji Aszú</h4><p data-t="aszu"></p></div>
+</div>
+<a href="https://visithungary.com/en/things-to-do-en/cultural-programs-and-dining/10-iconic-hungarian-wines.html" data-t="wineLink"></a>
+</details>
+<details id="history" name="guide-topics"><summary data-t="history"></summary>
 
 <div><span>1000</span><p data-t="early"></p></div>
 <div><span>1541</span><p data-t="baths"></p></div>
@@ -270,7 +290,7 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 <div><span>1956–1989</span><p data-t="modern"></p></div>
 
 </details>
-<details id="balaton"><summary data-t="lake"></summary>
+<details id="balaton" name="guide-topics"><summary data-t="lake"></summary>
 <div class="photos sights" style="--columns:2">
 <figure><button type="button"><img loading="lazy" src="hu1.webp"  alt="Balaton"></button>
 <figcaption><strong >Balaton</strong>
@@ -285,7 +305,7 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 <p class="muted" data-t="credits"></p>
 </details>
 </main>
-<footer><div class="subtitle" data-t="bye"></div><span data-t="love"></span><br><span class="brand">Robin &amp; Kata</span></footer>
+<footer><div class="subtitle" data-t="bye"></div><span data-t="love"></span><br><span class="brand">Kata &amp; Robin</span></footer>
 <dialog id="viewer" aria-label="Kata &amp; Robin">
   <img alt="" draggable="false">
   <output aria-live="polite"></output>
@@ -298,6 +318,14 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+  wines: ["Hungarian wines","Les vins hongrois","Magyar borok"],
+  furmint: ["Tokaj is famous for sweet wines, but look for the word “száraz” on a bottle of Furmint. It means dry. Try this lively white with grilled fish.","Tokaj est célèbre pour ses vins doux, mais cherchez la mention « száraz » sur une bouteille de Furmint. Elle signifie « sec ». Ce blanc vif accompagne à merveille un poisson grillé.","Tokaj az édes borairól híres, de érdemes egy száraz furmintot is megkóstolni. Élénk savai különösen jól illenek a grillezett halakhoz."],
+  bikaver: ["The name means “Bull’s Blood of Eger”. This red blend from the hills around Eger pairs beautifully with a slow-cooked beef stew called marhapörkölt.","Son nom signifie « sang de taureau d’Eger ». Ce rouge d’assemblage issu des collines d’Eger se marie bien avec un marhapörkölt, un bœuf longuement mijoté au paprika.","Az Eger környéki dombokról származó vörös házasítás remekül illik egy tányér lassan főtt marhapörkölthöz."],
+  olasz: ["On the shores of Lake Balaton, order a glass of this dry white. Look for its delicate almond finish, or try it with soda water as a fröccs.","Au bord du lac Balaton, commandez un verre de ce blanc sec. Cherchez sa délicate note d’amande en fin de bouche ou dégustez-le en fröccs, avec de l’eau gazeuse.","A Balaton partján kóstoljatok meg egy pohár száraz olaszrizlinget. Figyeljétek meg a korty végén a finom mandulás ízt, vagy kérjétek fröccsként, szódával."],
+  aszu: ["For dessert, try a small glass of this golden sweet wine from Tokaj. The grapes are picked berry by berry, and the wine often tastes of honey and dried apricots.","Au dessert, goûtez à ce vin liquoreux doré de Tokaj. Les grains sont cueillis un à un et le vin évoque souvent le miel et l’abricot sec.","Desszert mellé kóstoljatok egy pohár aranyszínű tokaji aszút. Az aszúszemeket egyenként szedik, a borban gyakran mézes, aszalt sárgabarackos ízeket érezhettek."],
+  wineLink: ["More Hungarian wines to discover","Découvrir d’autres vins hongrois","További magyar borok"],
+  palinka: ["Pálinka is a traditional Hungarian fruit brandy. Look for kajszi (apricot), szilva (plum) or körte (pear) on the label.","La pálinka est une eau-de-vie de fruits hongroise. Sur l’étiquette, repérez les mots kajszi (abricot), szilva (prune) ou körte (poire).","A pálinka hagyományos magyar gyümölcspárlat. A kajszibarack, a szilva és a körte is egészen más illatot és ízt ad neki."],
+  unicum: ["Look for the round bottle with a red cross. Inside is a bittersweet herbal liqueur made by the Zwack family, often served after dinner.","Repérez la bouteille ronde ornée d’une croix rouge. Elle renferme une liqueur de plantes douce-amère élaborée par la famille Zwack, souvent servie en digestif.","A vörös kereszttel díszített gömbölyű üvegben a Zwack család kesernyés gyógynövénylikőrje rejtőzik. Gyakran étkezés után kínálják."],
   pending: ["Google Form · Coming soon","Formulaire Google · Bientôt disponible","Google Űrlap · Hamarosan"],
   credits: ["Travel photos via Wikimedia Commons, resized and converted to WebP. Credits and licences appear under each photo.","Photos de voyage issues de Wikimedia Commons, redimensionnées et converties en WebP. Crédits et licences sous chaque photo.","Az útikalauz képei a Wikimedia Commonsból származnak, átméretezve és WebP formátumba alakítva. A szerzők és a licencek a képek alatt láthatók."],
   food: ["Food & drinks","Cuisine et boissons","Ételek és italok"],
@@ -387,7 +415,7 @@ function translate(lang) {
   document.documentElement.lang = language;
   document.querySelectorAll("[data-alt]").forEach(img => img.alt = t(img.dataset.alt));
   document.querySelectorAll("dialog button").forEach(el => el.setAttribute("aria-label",t(el.id)));
-  document.title = "Robin & Kata | " + t("date");
+  document.title = "Kata & Robin | " + t("date");
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll(".languages button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
   const reply = document.createElement(formUrl ? "a" : "button");
@@ -427,6 +455,19 @@ document.addEventListener("keydown", event => {
   }
 });
 // Preserve direct links to topics inside the folded guide.
+// Older browsers may not implement exclusive details groups.
+const groups = [...document.querySelectorAll("details[name]")];
+for (const panel of groups) {
+  panel.addEventListener("toggle", () => {
+    if (!panel.open) return;
+    for (const other of groups) {
+      if (other !== panel && other.getAttribute("name") === panel.getAttribute("name")) other.open = false;
+    }
+  });
+  panel.querySelector("summary").addEventListener("click", () => {
+    if (!panel.open) requestAnimationFrame(() => panel.scrollIntoView({block:"start"}));
+  });
+}
 function reveal(hash) {
   const target = document.getElementById(hash.slice(1));
   if (!target || !target.closest("main")) return;
