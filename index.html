@@ -157,19 +157,19 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 .celebration,#reply{text-align:center;padding:32px 0}
 .celebration p{margin:12px auto;max-width:620px}
 #reply .button:disabled{background:var(--olive);cursor:default;letter-spacing:.1em;line-height:1.6}
-#travel>details{margin:12px 0 0;padding:0;border:0}
+#travel>details{margin:8px 0 0;padding:0;border:0}
 #travel>details[open]{padding-bottom:18px}
 #travel>details>summary{
   position:relative;isolation:isolate;overflow:hidden;border-radius:4px;
-  min-height:clamp(92px,10vw,128px);padding:16px 4%;color:white;
-  font-size:clamp(1.35rem,2.4vw,2rem);text-shadow:0 1px 5px #1c100d99;
+  min-height:calc(clamp(92px,10vw,128px) * .618);padding:10px 4%;color:white;
+  font-size:clamp(1.12rem,1.85vw,1.55rem);text-shadow:0 1px 5px #1c100d99;
   background:#473a2d;text-wrap:balance
 }
 #travel>details>summary:before{
   content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(95deg,#20130eee,#25170fab 39%,#281c121c 72%,#23191391),var(--banner) center var(--focus)/cover
+  background:linear-gradient(95deg,#20130ef2,#25170fce 39%,#281c129e 72%,#231913ba),var(--banner) center var(--focus)/cover
 }
-#travel>details>summary:after{flex:none;color:white;width:34px;text-align:center;line-height:34px;border:1px solid #fffc;border-radius:50%;background:#27150d40}
+#travel>details>summary:after{flex:none;color:white;width:28px;text-align:center;font-size:1.28rem;line-height:28px;border:1px solid #fffc;border-radius:50%;background:#27150d40}
 #travel>details>summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 #travel>details>p{margin:18px 0 12px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
