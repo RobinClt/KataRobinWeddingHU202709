@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kata &amp; Robin | 18 September 2027</title>
@@ -191,9 +192,64 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .rsvp-shortcut:hover{background:var(--rust)}
 .rsvp-shortcut:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 body:has(dialog[open]) .rsvp-shortcut{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){a,button{transition:background-color .25s,color .25s}}
+header{background:linear-gradient(90deg,rgba(35,19,9,.80),rgba(47,25,11,.48) 45%,transparent 80%),url(moment0.webp) 50% 45%/cover;color:#fff9ed;min-height:calc(100svh - 62px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:64px 50% 74px 3%}
+header:before,header:after{display:none}
+header .eyebrow,header .date,header #count,header a{color:inherit}
+header h1{font-size:clamp(3rem,6.3vw,110px)}
+header .subtitle,header i{color:#ffcca3}
+#count span{padding:0 1.4vw}
+.cal{border:1px solid #fff9edaa;padding:12px 24px;text-decoration:none;font-size:.88rem}
+.cal:hover{background:#fff2}
+.down{font-size:26px;position:absolute;bottom:15px;text-decoration:none}
+@media(prefers-reduced-motion:no-preference){.down{animation:bob 2.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}}
+@media(max-width:850px){header{padding:47svh 12px 78px;background:linear-gradient(transparent 10%,#25140c40 33%,#24150dc9 55%,#211206ed),url(moment0.webp) 57% 0%/auto 86% no-repeat,#211206;justify-content:end}
+header h1{margin:10px 0;font-size:clamp(2.7rem,10vw,5rem)}header .subtitle{margin:0 0 15px}#count{margin:20px auto}#count span{padding:0 3vw}}
+main{max-width:1220px;padding-top:24px}
+main>details{border:none;margin-bottom:16px}
+main>details>summary{position:relative;overflow:hidden;padding:0 6%;min-height:clamp(145px,19vh,255px);isolation:isolate;color:white;border-radius:4px;text-shadow:0 2px 10px #20100580}
+main>details>summary:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#24150fe0,transparent 70%,#1d110a88),var(--photo) var(--pos)/cover}
+#wedding{--photo:url(moment0.webp);--pos:center 39%}
+#rsvp{--photo:url(invitation.png);--pos:center 6%}
+#rsvp>summary:before{background:linear-gradient(90deg,#632a25 15%,#68271de8 40%,#732c2440),var(--photo) top right/65% auto no-repeat,#672c23}
+#travel{--photo:url(hu7.webp);--pos:center 46%}
+main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;width:44px;text-align:center;line-height:42px;flex-shrink:0}
+@media(prefers-reduced-motion:no-preference){main>details>summary:before{transition:transform .65s}}
+@media(hover:hover){main>details>summary:hover:before{transform:scale(1.05)}}
+@media(max-width:600px){main>details>summary{font-size:1.55rem}#rsvp>summary:before{background-size:cover,100% auto}#wedding>summary:before{background-position:center,25% 35%}}
+#rsvp>summary:before{background:linear-gradient(90deg,#632a25 35%,#672c23e8 51%,transparent 93%),url(invitation.png) right top/auto 345% no-repeat,#632a25}
+#rsvp>summary{background:#632a25}
+#rsvp>summary:before{clip-path:polygon(65% 0,100% 0,100% 100%,74% 100%,74% 70%,67% 42%)}
+@media(min-width:700px){#rsvp>summary:before{background-size:cover,47% auto;clip-path:polygon(56% 0,100% 0,100% 100%,80% 100%,74% 68%,70% 40%,56% 38%)}}
+@media(max-width:600px){#wedding>summary:before{background-image:linear-gradient(90deg,#24150fe0,transparent 95%),var(--photo)}}
+#rsvp>summary:before{inset:0 0 auto auto;width:clamp(300px,54%,650px);height:auto;aspect-ratio:1199/1312;background:linear-gradient(90deg,#632a25 15%,#632a25cc 44%,#632a251a),url(invitation.png) top right/cover;clip-path:polygon(15% 0,17% 11%,30% 14%,42% 14%,37% 17%,45% 21%,43% 32%,59% 34%,59% 48%,69% 54%,69% 100%,100% 100%,100% 0);transform-origin:top right}
+
+#venue{padding:36px 5%;max-width:1280px}
+.pair{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin:24px auto}
+.pair img{width:100%;height:clamp(210px,28vw,370px);object-fit:cover}
+.pair img:last-child{object-position:center 25%}
+#venue h2{margin-bottom:8px}
+#venue .grid{text-align:left}
+.route{background:#eee7d7;padding:25px;margin:28px auto;display:flex;align-items:center;justify-content:center;gap:1em;font:1.1rem Georgia,serif}
+.route span{flex:1}
+.route em{color:var(--wine);font:italic 1.15rem Georgia,serif}
+.route em:after{content:" ⟶"}
+#venue iframe{width:100%;height:330px;border:none}
+.resources{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-top:12px}
+@media(max-width:650px){.pair{grid-template-columns:1fr}.pair img:last-child{height:150px}.route{flex-direction:column}.route em:after{content:" ↓"}}
+
+#venue{border-top:1px solid var(--line);padding-inline:clamp(0px,2vw,24px)}
+#venue .button{display:block;width:fit-content;margin:22px auto 0}
+#reply{padding:34px 0}
+#rsvp>summary{gap:12px}
+#rsvp>summary:before{opacity:.68}
+#rsvp>summary:after{flex:none}
+@media(max-width:600px){#rsvp>summary{font-size:clamp(1.25rem,5.6vw,1.55rem)}}
 </style>
+
+<link rel="icon" href="kr.svg">
 </head>
-<body>
+<body id="top">
 <nav>
 <a class="brand" href="#">K &amp; R</a>
 <button id="toggle" aria-expanded="false" aria-controls="links"><span data-t="menu"></span><i></i></button>
@@ -207,7 +263,7 @@ body:has(dialog[open]) .rsvp-shortcut{visibility:hidden}
 <p class="date" data-t="date"></p>
 <p class="place" data-t="place"></p>
 <div id="count" role="timer"></div>
-<a class="button" href="#wedding" data-t="discover"></a>
+<a class="cal" href="wedding.ics" download data-t="calendar"></a><a href="#wedding" class="down" aria-label="Wedding">↓</a>
 </header>
 <a class="rsvp-shortcut" href="#rsvp" aria-controls="rsvp">
   <svg width="19" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -238,6 +294,17 @@ body:has(dialog[open]) .rsvp-shortcut{visibility:hidden}
 </details>
 <details id="rsvp" name="main-sections"><summary data-t="replyHeading">RSVP</summary>
 <div id="reply"></div>
+<section id="venue">
+<div class="eyebrow" data-t="venueLabel"></div><h2>Café Ponyvaregény</h2>1117 Budapest, Kopaszi gát 12.
+
+<a class="button" href="https://maps.app.goo.gl/MusunqWbyuGGQtab7" data-t="directions"></a>
+<div class="grid"><article><h3 data-t="bus"></h3><span data-t="busInfo"></span></article><article><h3 data-t="tram"></h3><span data-t="tramInfo"></span></article><article><h3 data-t="park"></h3><span data-t="parkInfo"></span></article></div>
+<div class="route"><span data-t="entrance"></span><em>700 m</em><span data-t="onFoot"></span><em>10–15 min</em><span>Café Ponyvaregény</span></div>
+<div class="pair"><img src="bay.webp" alt="Kopaszi-gát"><img src="cafe.webp" alt="Café Ponyvaregény"></div>
+<iframe loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10789.810291071431!2d19.04733832035625!3d47.46160955195656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dd0bdc31111b%3A0x3122d2afabf74410!2zQ2Fmw6kgUG9ueXZhcmVnw6lueQ!5e0!3m2!1shu!2shu!4v1781270234432!5m2!1shu!2shu" title="Café Ponyvaregény · Budapest" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<p class="muted" data-t="check"></p>
+<div class="resources"><a href="https://go.bkk.hu/">BudapestGO</a><a href="https://budapart.hu/en/parking" data-t="fees"></a><a href="https://cafeponyvaregeny.hu/">Café Ponyvaregény</a></div>
+</section>
 </details>
 <details id="travel" name="main-sections"><summary data-t="travel"></summary>
 <details id="flight" name="guide-topics"><summary data-t="flight"></summary>
@@ -333,8 +400,22 @@ body:has(dialog[open]) .rsvp-shortcut{visibility:hidden}
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+venueLabel: ["Getting there","Comment venir","Megközelítés"],
+directions: ["Get directions","Voir l’itinéraire","Útvonaltervezés"],
+bus: ["Bus · 107 / 154","Bus · 107 / 154","Busz · 107 / 154"],
+tram: ["Tram · 1","Tram · 1","Villamos · 1"],
+park: ["Parking","Stationnement","Parkolás"],
+busInfo: ["Get off at Infopark. The café is about 300 m from the bus stop.","Descendez à Infopark. Le café se trouve à environ 300 m de l’arrêt de bus.","Az Infopark megállótól körülbelül 300 méterre van a kávézó."],
+tramInfo: ["Get off at Infopark and walk about 400 m to the café.","Descendez à Infopark et marchez environ 400 m jusqu’au café.","Az Infopark megállótól körülbelül 400 métert kell sétálni."],
+parkInfo: ["Use the paid Kopaszi-gát car park near the Buda end of Rákóczi Bridge.","Utilisez le parking payant de Kopaszi-gát, côté Buda du pont Rákóczi.","A Kopaszi-gát fizetős parkolóját a Rákóczi híd budai hídfőjénél találjátok."],
+entrance: ["Kopaszi-gát car park","Parking de Kopaszi-gát","Kopaszi-gáti parkoló"],
+onFoot: ["Walk into the park","À pied dans le parc","Séta a parkban"],
+check: ["Check routes and fees before you travel.","Vérifiez les lignes et les tarifs avant votre départ.","Indulás előtt ellenőrizzétek a járatokat és a díjakat."],
+fees: ["Parking rates","Tarifs du parking","Parkolási díjak"],
+
+calendar: ["Add to calendar","Ajouter au calendrier","Mentés a naptárba"],
   replyNav: ["RSVP", "Votre réponse", "RSVP"],
-  replyHeading: ["RSVP", "Confirmer votre présence", "RSVP"],
+  replyHeading: ["RSVP & practical information", "Votre réponse et infos pratiques", "Visszajelzés és tudnivalók"],
   wines: ["Hungarian wines","Les vins hongrois","Magyar borok"],
   furmint: ["Tokaj is famous for sweet wines, but look for the word “száraz” on a bottle of Furmint. It means dry. Try this lively white with grilled fish.","Tokaj est célèbre pour ses vins doux, mais cherchez la mention « száraz » sur une bouteille de Furmint. Elle signifie « sec ». Ce blanc vif accompagne à merveille un poisson grillé.","Tokaj az édes borairól híres, de érdemes egy száraz furmintot is megkóstolni. Élénk savai különösen jól illenek a grillezett halakhoz."],
   bikaver: ["The name means “Bull’s Blood of Eger”. This red blend from the hills around Eger pairs beautifully with a slow-cooked beef stew called marhapörkölt.","Son nom signifie « sang de taureau d’Eger ». Ce rouge d’assemblage issu des collines d’Eger se marie bien avec un marhapörkölt, un bœuf longuement mijoté au paprika.","Az Eger környéki dombokról származó vörös házasítás remekül illik egy tányér lassan főtt marhapörkölthöz."],
@@ -343,7 +424,7 @@ const copy = {
   wineLink: ["More Hungarian wines to discover","Découvrir d’autres vins hongrois","További magyar borok"],
   palinka: ["Pálinka is a traditional Hungarian fruit brandy. Look for kajszi (apricot), szilva (plum) or körte (pear) on the label.","La pálinka est une eau-de-vie de fruits hongroise. Sur l’étiquette, repérez les mots kajszi (abricot), szilva (prune) ou körte (poire).","A pálinka hagyományos magyar gyümölcspárlat. A kajszibarack, a szilva és a körte is egészen más illatot és ízt ad neki."],
   unicum: ["Look for the round bottle with a red cross. Inside is a bittersweet herbal liqueur made by the Zwack family, often served after dinner.","Repérez la bouteille ronde ornée d’une croix rouge. Elle renferme une liqueur de plantes douce-amère élaborée par la famille Zwack, souvent servie en digestif.","A vörös kereszttel díszített gömbölyű üvegben a Zwack család kesernyés gyógynövénylikőrje rejtőzik. Gyakran étkezés után kínálják."],
-  pending: ["Google Form · Coming soon","Formulaire Google · Bientôt disponible","Google Űrlap · Hamarosan"],
+  pending: ["RSVP · Coming soon", "Confirmer votre présence · Bientôt disponible", "Visszajelzés · Hamarosan"],
   credits: ["Photo credits","Crédits photos","Fotók forrásai"],
   food: ["Food & drinks","Cuisine et boissons","Ételek és italok"],
   eat: ["What to eat","À déguster","Ételek"],
@@ -543,6 +624,7 @@ fullPhoto.addEventListener("touchend", event => {
   if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5 && window.visualViewport?.scale <= 1.01)
     showPhoto(current + (dx < 0 ? 1 : -1));
 }, {passive:true});
+
 </script>
 </body>
 </html>
