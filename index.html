@@ -57,6 +57,27 @@ section{padding:48px 22px}
 #count span{padding:0 2.7vw}
 header .eyebrow:before,header .eyebrow:after{width:1.6em;margin:0 .7em}
 }
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.3vw,16px);margin:36px auto 0}
+.photos img{display:block;width:100%;height:auto;border-radius:3px}
+.portraits{grid-template-columns:3fr 5fr 3fr}
+.portraits img{height:100%;min-height:0;object-fit:cover}
+.portraits img:first-child,.portraits img:last-child{aspect-ratio:3/4}
+.portraits img:nth-child(2){aspect-ratio:5/4}
+footer .photos{margin:0 auto 42px}
+nav a,.languages button{min-height:40px;display:inline-flex;align-items:center}
+.languages button{justify-content:center;min-width:40px}
+@media(min-width:601px) and (max-width:800px){
+header{padding:18vw 12px}
+header:before,header:after{width:44vw}
+.travel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.portraits{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portraits img:nth-child(2){grid-area:1/1/2/3;aspect-ratio:3/2}
+footer .photos{grid-template-columns:1fr}
+nav div{gap:0 3vw}
+}
 </style>
 </head>
 <body>
@@ -79,6 +100,11 @@ header .eyebrow:before,header .eyebrow:after{width:1.6em;margin:0 .7em}
 <div class="eyebrow" data-t="welcome"></div>
 <h2 data-t="wedding"></h2>
 <p data-t="intro"></p>
+<div class="photos portraits">
+  <img loading="lazy" src="moment3.webp" width="1080" height="1440" data-alt="bench" alt="Kata &amp; Robin">
+  <img loading="lazy" src="moment0.webp" width="1440" height="955" data-alt="kiss" alt="Kata &amp; Robin">
+  <img loading="lazy" src="moment4.webp" width="1080" height="1440" data-alt="lane" alt="Kata &amp; Robin">
+</div>
 <div class="grid">
 <article><h3 data-t="when"></h3><span data-t="date"></span></article>
 <article><h3 data-t="where"></h3>Ponyvaregény<br><span data-t="place"></span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ponyvareg%C3%A9ny+Budapest" data-t="map"></a></article>
@@ -111,12 +137,22 @@ header .eyebrow:before,header .eyebrow:after{width:1.6em;margin:0 .7em}
 <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
 </section>
 </main>
-<footer><div class="subtitle" data-t="bye"></div>Kata &amp; Robin · 18.09.2027</footer>
+<footer>
+<div class="photos">
+  <img loading="lazy" src="moment1.webp" width="1440" height="1152" data-alt="hall" alt="Kata &amp; Robin">
+  <img loading="lazy" src="moment2.webp" width="1440" height="1151" data-alt="sign" alt="Kata &amp; Robin">
+</div>
+<div class="subtitle" data-t="bye"></div>Kata &amp; Robin · 18.09.2027</footer>
 <script>
 // Add the published Google Forms respondent URL after including attendance and dietary questions.
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+  bench: ["Kata and Robin holding hands on a bench","Kata et Robin main dans la main sur un banc","Kata és Robin kézen fogva egy padon"],
+  kiss: ["Robin kisses Kata’s forehead","Robin embrasse Kata sur le front","Robin homlokon csókolja Katát"],
+  lane: ["Kata and Robin in a sunlit lane","Kata et Robin dans une ruelle ensoleillée","Kata és Robin egy napsütötte kis utcában"],
+  hall: ["Walking arm in arm through the hall","Bras dessus, bras dessous dans la salle","Karöltve a díszteremben"],
+  sign: ["Kata smiles as Robin signs the register","Kata sourit pendant que Robin signe le registre","Kata mosolyog, miközben Robin aláírja az anyakönyvet"],
   wedding: ["The wedding","Le mariage","Az esküvő"],
   travel: ["Travel guide","Guide de voyage","Útikalauz"],
   faq: ["FAQ","Questions fréquentes","Gyakori kérdések"],
@@ -182,6 +218,7 @@ function tick() {
 function translate(lang) {
   language = languages.includes(lang) ? lang : "en";
   document.documentElement.lang = language;
+  document.querySelectorAll("[data-alt]").forEach(img => img.alt = t(img.dataset.alt));
   document.title = "Kata & Robin | " + t("date");
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
