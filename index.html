@@ -148,13 +148,32 @@ dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78
 #history div{display:grid;grid-template-columns:140px 1fr;gap:8px;margin-top:24px}
 #history p{margin:0;max-width:70ch}
 @media(max-width:650px){.tastes,#history div{grid-template-columns:1fr}.tastes{gap:20px}}
+main{max-width:980px;padding:32px clamp(18px,4vw,36px);margin:auto}
+main>details{padding:0}
+main>details>summary{font-size:clamp(1.8rem,4vw,3rem);color:var(--wine);padding:26px 0}
+main>details>summary:after{font-size:2rem;color:var(--rust)}
+main>details[open]>summary{border-bottom:1px solid var(--line)}
+.celebration,#reply{text-align:center;padding:32px 0}
+.celebration p{margin:12px auto;max-width:620px}
+#reply .button:disabled{background:var(--olive);cursor:default;letter-spacing:.1em;line-height:1.6}
+#travel details{padding:14px 0}
+#travel .eyebrow{margin-top:42px}
+.sights{grid-template-columns:repeat(var(--columns),minmax(0,1fr));margin:22px 0}
+.sights figure{margin:0}
+.sights img{aspect-ratio:3/2;object-fit:cover}
+.sights figcaption{font-size:.77rem;line-height:1.6;margin:8px 0}
+.sights strong{display:block;color:var(--olive);font:1.2rem Georgia,serif;margin-bottom:6px}
+@media(max-width:620px){
+  .sights{grid-template-columns:1fr}
+  .sights img{aspect-ratio:16/9}
+}
 </style>
 </head>
 <body>
 <nav>
 <a class="brand" href="#">R &amp; K</a>
 <button id="toggle" aria-expanded="false" aria-controls="links"><span data-t="menu"></span><i></i></button>
-<div id="links"><a href="#wedding" data-t="wedding"></a><a href="#rsvp">RSVP</a><a href="#travel" data-t="travel"></a><a href="#explore" data-t="explore"></a><a href="#faq" data-t="faq"></a></div>
+<div id="links"><a href="#wedding" data-t="wedding"></a><a href="#rsvp">RSVP</a><a href="#travel" data-t="travel"></a></div>
 <span class="languages"><button lang="en" aria-label="English">EN</button><button lang="fr" aria-label="Français">FR</button><button lang="hu" aria-label="Magyar">HU</button></span>
 </nav>
 <header>
@@ -167,10 +186,8 @@ dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78
 <a class="button" href="#wedding" data-t="discover"></a>
 </header>
 <main>
-<section id="wedding">
-<div class="eyebrow" data-t="welcome"></div>
-<h2 data-t="wedding"></h2>
-<p class="story" data-t="story"></p>
+<details id="wedding"><summary data-t="wedding"></summary>
+<div class="celebration"><p class="story" data-t="story"></p>
 <p data-t="intro"></p>
 <div class="photos portraits">
   <button type="button"><img loading="lazy" src="moment3.webp" width="1080" height="1440" data-alt="bench" alt="Robin &amp; Kata"></button>
@@ -179,73 +196,96 @@ dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78
 </div>
 <div class="grid">
 <article><h3 data-t="when"></h3><span data-t="date"></span></article>
-<article><h3 data-t="where"></h3>Ponyvaregény<br><span data-t="place"></span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ponyvareg%C3%A9ny+Budapest" data-t="map"></a></article>
+<article><h3 data-t="where"></h3>Café Ponyvaregény<br>1117 Budapest, Kopaszi gát 12.<br><a href="https://maps.app.goo.gl/MusunqWbyuGGQtab7" data-t="map"></a></article>
 <article><h3 data-t="programme"></h3><span data-t="time"></span></article>
 </div>
-<p class="muted" data-t="address"></p>
-</section>
-<section id="rsvp">
-<div class="eyebrow">RSVP</div>
-<h2 data-t="join"></h2>
-<p data-t="invite"></p>
-<dl><div><dt data-t="yes"></dt><dd data-t="yesText"></dd></div><div><dt data-t="no"></dt><dd data-t="noText"></dd></div><div><dt data-t="maybe"></dt><dd data-t="maybeText"></dd></div></dl>
-<p id="diet" data-t="diet" hidden></p>
-<div id="reply"></div>
-</section>
-<section id="travel">
-<div class="eyebrow" data-t="travel"></div>
-<h2 data-t="guide"></h2>
-<div class="grid travel">
-<article><h3 data-t="flight"></h3><p data-t="flightText"></p><a href="https://www.bud.hu/en">Budapest Airport</a> · <a href="https://www.mavcsoport.hu/en">MÁV</a></article>
-<article><h3 data-t="airport"></h3><p data-t="airportText"></p><a href="https://bkk.hu/en/travel-information/airport-express/">100E Airport Express</a></article>
-<article><h3 data-t="transport"></h3><p data-t="transportText"></p><a href="https://bkk.hu/en/">BKK · BudapestGO</a></article>
-<article><h3 data-t="stay"></h3><p data-t="stayText"></p></article>
-<article><h3 data-t="facts"></h3><p data-t="factsText"></p></article>
-<article><h3 data-t="tips"></h3><p data-t="tipsText"></p></article>
-</div>
-</section>
-<section id="explore">
-<h2 data-t="explore"></h2>
-<div class="topics"><a href="#food" data-t="food"></a><a href="#history" data-t="history"></a></div>
-<article id="food">
-<h3 data-t="food"></h3>
-<div class="tastes">
-<div><h4 data-t="eat"></h4><p data-t="eatText"></p></div>
-<div><h4 data-t="drink"></h4><p data-t="drinkText"></p></div>
-</div>
-</article>
-<article id="history">
-<h3 data-t="history"></h3>
-<div><span>1000</span><p data-t="early"></p></div>
-<div><span>1541</span><p data-t="baths"></p></div>
-<div><span>1867</span><p data-t="empire"></p></div>
-<div><span>1956–1989</span><p data-t="modern"></p></div>
-</article>
-<details open><summary data-t="walk"></summary><p data-t="walkText"></p>
-<div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Orsz%C3%A1gh%C3%A1z%20Budapest%2C%20Hungary" data-t="parliament"></a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Sz%C3%A9chenyi%20L%C3%A1nch%C3%ADd%20Budapest%2C%20Hungary" data-t="bridge"></a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Budav%C3%A1ri%20Palota%20Budapest%2C%20Hungary" data-t="castle"></a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Hal%C3%A1szb%C3%A1stya%20Budapest%2C%20Hungary" data-t="bastion"></a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Citadella%20Budapest%2C%20Hungary" data-t="citadel"></a></div></details>
 
-<details><summary data-t="lake"></summary><p data-t="lakeText"></p>
-<div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tagore%20s%C3%A9t%C3%A1ny%20Balatonf%C3%BCred%2C%20Hungary" >Balatonfüred · Tagore</a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Tihanyi%20Benc%C3%A9s%20Ap%C3%A1ts%C3%A1g%2C%20Hungary" >Tihany · Apátság</a>
-<a href="https://www.google.com/maps/search/?api=1&amp;query=Bels%C5%91-t%C3%B3%20Tihany%2C%20Hungary" >Tihany · Belső-tó</a></div><a href="https://visithungary.com/en/magazine/10-bucket-list-places-you-cant-miss-lake-balaton-and-its-surroundings.html" data-t="lakeGuide"></a></details>
-</section>
-<section id="faq">
-<h2 data-t="faq"></h2>
-<details><summary data-t="q1"></summary><p data-t="a1"></p></details>
-<details><summary data-t="q2"></summary><p data-t="a2"></p></details>
-<details><summary data-t="q3"></summary><p data-t="a3"></p></details>
-</section>
-</main>
-<footer>
 <div class="photos">
   <button type="button"><img loading="lazy" src="moment1.webp" width="1440" height="1152" data-alt="hall" alt="Robin &amp; Kata"></button>
   <button type="button"><img loading="lazy" src="moment2.webp" width="1440" height="1151" data-alt="sign" alt="Robin &amp; Kata"></button>
 </div>
-<div class="subtitle" data-t="bye"></div><span data-t="love"></span><br><span class="brand">Robin &amp; Kata</span></footer>
+</div>
+</details>
+<details id="rsvp"><summary>RSVP</summary>
+<div id="reply"></div>
+</details>
+<details id="travel"><summary data-t="travel"></summary>
+<details id="flight"><summary data-t="flight"></summary>
+<p data-t="flightText"></p><a href="https://www.bud.hu/en">Budapest Airport</a> · <a href="https://www.mavcsoport.hu/en">MÁV</a>
+</details>
+<details id="airport"><summary data-t="airport"></summary>
+<p data-t="airportText"></p><a href="https://bkk.hu/en/travel-information/airport-express/">100E Airport Express</a>
+</details>
+<details id="transport"><summary data-t="transport"></summary>
+<p data-t="transportText"></p><a href="https://bkk.hu/en/">BKK · BudapestGO</a>
+</details>
+<details id="stay"><summary data-t="stay"></summary>
+<p data-t="stayText"></p>
+</details>
+<details id="tips"><summary data-t="tips"></summary>
+<p data-t="tipsText"></p>
+</details>
+<p class="eyebrow" id="explore" data-t="explore"></p>
+<details id="facts"><summary data-t="facts"></summary>
+<p data-t="factsText"></p>
+</details>
+<details id="landmarks"><summary data-t="walk"></summary>
+<div class="photos sights" style="--columns:3">
+<figure><button type="button"><img loading="lazy" src="hu7.webp" data-alt="parliament" alt="parliament"></button>
+<figcaption><strong data-t="parliament">parliament</strong>
+<a href="https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_from_across_the_Danube,_2025-01-11.jpg">Kilyann Le Hen</a> · <a href="https://creativecommons.org/licenses/by/4.0">CC BY 4.0</a></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="hu3.webp" data-alt="castle" alt="castle"></button>
+<figcaption><strong data-t="castle">castle</strong>
+<a href="https://commons.wikimedia.org/wiki/File:Budav%C3%A1ri_Palota,_ABCDEF_%C3%A9p%C3%BClet.jpg">Varius</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="hu4.webp" data-alt="bastion" alt="bastion"></button>
+<figcaption><strong data-t="bastion">bastion</strong>
+<a href="https://commons.wikimedia.org/wiki/File:Hal%C3%A1szb%C3%A1stya_2017.jpg">Brian Adamson</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></figcaption></figure></div><p data-t="walkText"></p>
+<div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Orsz%C3%A1gh%C3%A1z%20Budapest%2C%20Hungary" data-t="parliament"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Sz%C3%A9chenyi%20L%C3%A1nch%C3%ADd%20Budapest%2C%20Hungary" data-t="bridge"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Budav%C3%A1ri%20Palota%20Budapest%2C%20Hungary" data-t="castle"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Hal%C3%A1szb%C3%A1stya%20Budapest%2C%20Hungary" data-t="bastion"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Citadella%20Budapest%2C%20Hungary" data-t="citadel"></a></div>
+</details>
+<details id="food"><summary data-t="food"></summary>
+<div class="photos sights" style="--columns:3">
+<figure><button type="button"><img loading="lazy" src="hu0.webp"  alt="Gulyás"></button>
+<figcaption><strong >Gulyás</strong>
+<a href="https://commons.wikimedia.org/wiki/File:Gulyas080.jpg">Lily15</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="hu6.webp"  alt="Lángos"></button>
+<figcaption><strong >Lángos</strong>
+<a href="https://commons.wikimedia.org/wiki/File:Langos_Eger_Hungary.jpg">sikeri</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="hu8.webp"  alt="Fröccs"></button>
+<figcaption><strong >Fröccs</strong>
+<a href="https://commons.wikimedia.org/wiki/File:White_wine_spritzer.jpg">André Hofmeister</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a></figcaption></figure></div><div class="tastes">
+<div><h4 data-t="eat"></h4><p data-t="eatText"></p></div>
+<div><h4 data-t="drink"></h4><p data-t="drinkText"></p></div>
+</div>
+
+</details>
+<details id="history"><summary data-t="history"></summary>
+
+<div><span>1000</span><p data-t="early"></p></div>
+<div><span>1541</span><p data-t="baths"></p></div>
+<div><span>1867</span><p data-t="empire"></p></div>
+<div><span>1956–1989</span><p data-t="modern"></p></div>
+
+</details>
+<details id="balaton"><summary data-t="lake"></summary>
+<div class="photos sights" style="--columns:2">
+<figure><button type="button"><img loading="lazy" src="hu1.webp"  alt="Balaton"></button>
+<figcaption><strong >Balaton</strong>
+<a href="https://commons.wikimedia.org/wiki/File:Balaton_Hungary_Landscape.jpg">txd</a> · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="hu2.webp"  alt="Tihany"></button>
+<figcaption><strong >Tihany</strong>
+<a href="https://commons.wikimedia.org/wiki/File:Ap%C3%A1ts%C3%A1gi_templom_(10483._sz%C3%A1m%C3%BA_m%C5%B1eml%C3%A9k)_10.jpg">wyx</a> · <a href="https://creativecommons.org/licenses/by-sa/2.5/hu/deed.en">CC BY-SA 2.5 hu</a></figcaption></figure></div><p data-t="lakeText"></p>
+<div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tagore%20s%C3%A9t%C3%A1ny%20Balatonf%C3%BCred%2C%20Hungary" >Balatonfüred · Tagore</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Tihanyi%20Benc%C3%A9s%20Ap%C3%A1ts%C3%A1g%2C%20Hungary" >Tihany · Apátság</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Bels%C5%91-t%C3%B3%20Tihany%2C%20Hungary" >Tihany · Belső-tó</a></div><a href="https://visithungary.com/en/magazine/10-bucket-list-places-you-cant-miss-lake-balaton-and-its-surroundings.html" data-t="lakeGuide"></a>
+</details>
+<p class="muted" data-t="credits"></p>
+</details>
+</main>
+<footer><div class="subtitle" data-t="bye"></div><span data-t="love"></span><br><span class="brand">Robin &amp; Kata</span></footer>
 <dialog id="viewer" aria-label="Kata &amp; Robin">
   <img alt="" draggable="false">
   <output aria-live="polite"></output>
@@ -258,6 +298,8 @@ dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+  pending: ["Google Form · Coming soon","Formulaire Google · Bientôt disponible","Google Űrlap · Hamarosan"],
+  credits: ["Travel photos via Wikimedia Commons, resized and converted to WebP. Credits and licences appear under each photo.","Photos de voyage issues de Wikimedia Commons, redimensionnées et converties en WebP. Crédits et licences sous chaque photo.","Az útikalauz képei a Wikimedia Commonsból származnak, átméretezve és WebP formátumba alakítva. A szerzők és a licencek a képek alatt láthatók."],
   food: ["Food & drinks","Cuisine et boissons","Ételek és italok"],
   eat: ["What to eat","À déguster","Ételek"],
   drink: ["What to drink","À boire","Italok"],
@@ -276,15 +318,6 @@ const copy = {
   explore: ["Explore Hungary","Découvrir la Hongrie","Fedezzük fel Magyarországot"],
   story: ["From the South of France to the heart of Hungary, our story continues…","Du sud de la France au cœur de la Hongrie, notre histoire continue…","Dél-Franciaországtól Magyarország szívéig folytatódik a történetünk…"],
   intro: ["After our intimate civil ceremony in France, we’d love to bring our families and friends together in Budapest to celebrate our marriage. What we’re looking forward to most is seeing all of you in one place.","Après notre mariage civil en petit comité en France, nous aimerions réunir nos familles et nos amis à Budapest pour fêter notre mariage. Quel bonheur de vous retrouver tous au même endroit !","A szűk körű franciaországi polgári esküvőnk után szeretnénk Budapesten együtt ünnepelni a családunkkal és a barátainkkal. Azt várjuk a legjobban, hogy végre mindannyian együtt legyünk!"],
-  address: ["We’ll share the exact address, timings and plans for the festivities soon.","Nous vous communiquerons bientôt l’adresse exacte, les horaires et le programme des festivités.","A pontos címet, az időpontokat és a részletes programot hamarosan megosztjuk veletek."],
-  invite: ["To help us plan, we’d love to know whether you think you can join us. It’s fine if you’re still deciding.","Pour nous aider à préparer la fête, dites-nous si vous pensez pouvoir venir, même si vous hésitez encore.","Sokat segít a szervezésben, ha jelzitek, hogy számíthatunk-e rátok. Az sem baj, ha még bizonytalanok vagytok."],
-  yes: ["Yes","Oui","Igen"],
-  no: ["No","Non","Nem"],
-  maybe: ["Maybe","Peut-être","Talán"],
-  yesText: ["Wouldn’t miss it!","Pour rien au monde je ne manquerais ça !","Ki nem hagynám!"],
-  noText: ["Sadly, I won’t be able to come.","Je ne pourrai malheureusement pas venir.","Sajnos nem tudok eljönni."],
-  maybeText: ["A little too early to tell.","C’est encore un peu tôt pour le dire.","Még korai lenne biztosat mondani."],
-  pending: ["We’ll share the reply form and deadline soon. You’ll be able to tell us about food allergies and dietary needs there too.","Le formulaire de réponse et la date limite seront disponibles prochainement. Vous pourrez aussi y préciser vos allergies et régimes alimentaires.","Hamarosan elküldjük a válaszűrlapot és a határidőt. Az űrlapon az ételallergiákat és az étrendi igényeket is jelezhetitek majd."],
   bye: ["We can’t wait to make new memories with you in Budapest!","Nous avons hâte de partager de nouveaux souvenirs avec vous à Budapest !","Alig várjuk, hogy újabb közös emlékeket szerezzünk Budapesten!"],
   love: ["With love,","Avec toute notre affection,","Szeretettel,"],
   facts: ["Did you know?","Le saviez-vous ?","Tudtátok?"],
@@ -306,22 +339,17 @@ const copy = {
   sign: ["Kata smiles as Robin signs the register","Kata sourit pendant que Robin signe le registre","Kata mosolyog, miközben Robin aláírja az anyakönyvet"],
   wedding: ["The wedding","Le mariage","Az esküvő"],
   travel: ["Travel guide","Guide de voyage","Útikalauz"],
-  faq: ["FAQ","Questions fréquentes","Gyakori kérdések"],
   save: ["Save the date","Réservez la date","Írjátok be a naptárba"],
   celebrate: ["Wedding Celebration","Célébration de notre mariage","Esküvőnk"],
   date: ["Saturday, 18 September 2027","Samedi 18 septembre 2027","2027. szeptember 18., szombat"],
   place: ["Budapest, Hungary","Budapest, Hongrie","Budapest, Magyarország"],
   discover: ["Discover the celebration","Découvrir la journée","Az ünnep részletei"],
-  welcome: ["Celebrate with us","Fêtons ensemble","Ünnepeljetek velünk"],
   when: ["When","Date","Időpont"],
   where: ["Where","Lieu","Helyszín"],
   map: ["View on Google Maps","Voir sur Google Maps","Megnyitás a térképen"],
   programme: ["Programme","Programme","Program"],
   time: ["Start time and schedule to follow.","L’heure de début et le programme seront précisés bientôt.","A kezdési időpontot és a programot hamarosan megosztjuk."],
-  join: ["Will you join us?","Serez-vous des nôtres ?","Velünk ünnepeltek?"],
-  diet: ["Please tell us whether you can attend and mention any food allergies or dietary requirements in the form.","Merci de confirmer votre présence ou votre absence dans le formulaire et de préciser vos allergies ou régimes alimentaires.","Kérjük, az űrlapon jelezzétek, hogy el tudtok-e jönni, és írjátok meg, ha van ételallergiátok vagy különleges étrendi igényetek."],
   respond: ["Reply via Google Forms","Répondre via Google Forms","Válasz a Google Űrlapon"],
-  guide: ["Welcome to Hungary","Bienvenue en Hongrie","Isten hozott Magyarországon!"],
   flight: ["Flights & trains","Avion et train","Repülővel és vonattal"],
   flightText: ["Search for flights to Budapest Ferenc Liszt International Airport (BUD). Coming by train? Check which Budapest station your train arrives at before booking accommodation.","Cherchez un vol pour l’aéroport international Ferenc Liszt de Budapest (BUD). En train, vérifiez votre gare d’arrivée à Budapest avant de réserver votre hébergement.","Repülővel a Budapest Liszt Ferenc Nemzetközi Repülőtérre (BUD) érkeztek. Ha vonattal jöttök, szállásfoglalás előtt nézzétek meg, melyik pályaudvarra fut be a vonat."],
   airport: ["From the airport","Depuis l’aéroport","A repülőtérről"],
@@ -332,12 +360,6 @@ const copy = {
   stayText: ["For a first visit, look near Deák Ferenc tér in District V for easy sightseeing and airport access. For cafés and restaurants, try Districts VI and VII. Hotel suggestions will follow.","Pour une première visite, cherchez près de Deák Ferenc tér, dans le 5ᵉ arrondissement, pratique pour les visites et l’aéroport. Pour les cafés et restaurants, pensez aux 6ᵉ et 7ᵉ. Nos suggestions d’hôtels suivront.","Városnézéshez és a reptéri buszhoz az V. kerületet, a Deák Ferenc tér környékét ajánljuk. Ha kávézók és éttermek közelében laknátok, nézzetek körül a VI. és VII. kerületben. Szállodákat később ajánlunk."],
   tips: ["Practical tips","Conseils pratiques","Hasznos tudnivalók"],
   tipsText: ["Hungary uses the forint (HUF). Cards are widely accepted. A little Hungarian goes a long way – “köszönöm” means “thank you”. Pack a light jacket for September evenings.","La monnaie est le forint hongrois (HUF). La carte est largement acceptée. En hongrois, « köszönöm » veut dire « merci ». Prévoyez une veste légère pour les soirées de septembre.","A helyi pénznem a forint (HUF). A legtöbb helyen kártyával is fizethettek. A szeptemberi estékre hozzatok egy könnyű kabátot."],
-  q1: ["What should I wear?","Quelle tenue prévoir ?","Milyen öltözéket ajánlotok?"],
-  a1: ["We’ll share the dress code with the invitation.","Le faire-part précisera la tenue souhaitée.","Az öltözékről a meghívóban írunk majd."],
-  q2: ["How do I mention an allergy?","Comment signaler une allergie ?","Hol jelezhetem az ételallergiámat?"],
-  a2: ["Please include allergies and dietary needs for each guest in your RSVP.","Indiquez les allergies et les besoins alimentaires de chaque invité dans votre réponse.","A válaszűrlapon minden vendégnél jelezzétek az ételallergiát és az étrendi igényeket."],
-  q3: ["When should I reply?","Quand faut-il répondre ?","Meddig kell visszajelezni?"],
-  a3: ["The RSVP deadline will be on your invitation.","La date limite de réponse figurera sur le faire-part.","A válaszadás határidejét a meghívóban találjátok majd."],
   units: [["Days","Hours","Minutes","Seconds"],["Jours","Heures","Minutes","Secondes"],["Nap","Óra","Perc","Másodperc"]],
   today: ["Today’s the day!","C’est le grand jour !","Ma van a nagy nap!"],
   after: ["Thank you for celebrating with us!","Merci d’avoir fêté ce jour avec nous !","Köszönjük, hogy velünk ünnepeltetek!"]
@@ -368,9 +390,9 @@ function translate(lang) {
   document.title = "Robin & Kata | " + t("date");
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll(".languages button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
-  document.querySelector("#diet").hidden = !formUrl;
-  const reply = document.createElement(formUrl ? "a" : "p");
-  reply.className = formUrl ? "button" : "muted";
+  const reply = document.createElement(formUrl ? "a" : "button");
+  reply.className = "button";
+  if (!formUrl) reply.disabled = true;
   if (formUrl) reply.href = formUrl;
   reply.textContent = t(formUrl ? "respond" : "pending");
   document.querySelector("#reply").replaceChildren(reply);
@@ -404,9 +426,29 @@ document.addEventListener("keydown", event => {
     toggle.focus();
   }
 });
+// Preserve direct links to topics inside the folded guide.
+function reveal(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target || !target.closest("main")) return;
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === "DETAILS") node.open = true;
+  }
+  requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || link.hash.length < 2) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,"",link.hash);
+    reveal(link.hash);
+  });
+});
+window.addEventListener("hashchange", () => reveal(location.hash));
+if (location.hash) reveal(location.hash);
 const viewer = document.querySelector("#viewer");
 const fullPhoto = viewer.querySelector("img");
-const photos = [...document.querySelectorAll(".photos img")];
+const allPhotos = [...document.querySelectorAll(".photos img")];
+let photos = [];
 let current = 0;
 function showPhoto(index) {
   current = (index + photos.length) % photos.length;
@@ -414,10 +456,11 @@ function showPhoto(index) {
   fullPhoto.alt = photos[current].alt;
   viewer.querySelector("output").value = (current + 1) + " / " + photos.length;
 }
-photos.forEach((photo,index) => {
+allPhotos.forEach(photo => {
   photo.parentElement.setAttribute("aria-haspopup","dialog");
   photo.parentElement.onclick = () => {
-    showPhoto(index);
+    photos = allPhotos.filter(img => Boolean(img.closest(".sights")) === Boolean(photo.closest(".sights")));
+    showPhoto(photos.indexOf(photo));
     viewer.showModal();
   };
 });
