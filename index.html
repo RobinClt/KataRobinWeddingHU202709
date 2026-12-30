@@ -62,8 +62,8 @@ header .eyebrow:before,header .eyebrow:after{width:1.6em;margin:0 .7em}
 .photos img{display:block;width:100%;height:auto;border-radius:3px}
 .portraits{grid-template-columns:3fr 5fr 3fr}
 .portraits img{height:100%;min-height:0;object-fit:cover}
-.portraits img:first-child,.portraits img:last-child{aspect-ratio:3/4}
-.portraits img:nth-child(2){aspect-ratio:5/4}
+.portraits button:first-child,.portraits button:last-child{aspect-ratio:3/4}
+.portraits button:nth-child(2){aspect-ratio:5/4}
 footer .photos{margin:0 auto 42px}
 nav a,.languages button{min-height:40px;display:inline-flex;align-items:center}
 .languages button{justify-content:center;min-width:40px}
@@ -74,9 +74,26 @@ header:before,header:after{width:44vw}
 }
 @media(max-width:600px){
 .portraits{grid-template-columns:repeat(2,minmax(0,1fr))}
-.portraits img:nth-child(2){grid-area:1/1/2/3;aspect-ratio:3/2}
+.portraits button:nth-child(2){grid-area:1/1/2/3;aspect-ratio:3/2}
 footer .photos{grid-template-columns:1fr}
 nav div{gap:0 3vw}
+}
+.photos button{display:block;width:100%;min-width:0;padding:0;cursor:zoom-in}
+.photos button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+html:has(dialog[open]){overflow:hidden}
+dialog{background:#191513;color:var(--paper);border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+dialog::backdrop{background:#191513}
+dialog img{width:100%;height:100%;display:block;object-fit:contain;touch-action:pan-y pinch-zoom}
+dialog button,dialog output{position:absolute;background:#18130fcc;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;padding:0;font:32px/1 Georgia,serif}
+dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78px}
+#close{right:16px;top:16px}
+#prev,#next{top:calc(50% - 24px)}
+#prev{left:16px}
+#next{right:16px}
+@media(max-width:650px) and (orientation:portrait){
+  #prev,#next{top:auto;bottom:max(20px,env(safe-area-inset-bottom))}
+  #prev{left:calc(50% - 62px)}
+  #next{right:calc(50% - 62px)}
 }
 </style>
 </head>
@@ -101,9 +118,9 @@ nav div{gap:0 3vw}
 <h2 data-t="wedding"></h2>
 <p data-t="intro"></p>
 <div class="photos portraits">
-  <img loading="lazy" src="moment3.webp" width="1080" height="1440" data-alt="bench" alt="Kata &amp; Robin">
-  <img loading="lazy" src="moment0.webp" width="1440" height="955" data-alt="kiss" alt="Kata &amp; Robin">
-  <img loading="lazy" src="moment4.webp" width="1080" height="1440" data-alt="lane" alt="Kata &amp; Robin">
+  <button type="button"><img loading="lazy" src="moment3.webp" width="1080" height="1440" data-alt="bench" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="moment0.webp" width="1440" height="955" data-alt="kiss" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="moment4.webp" width="1080" height="1440" data-alt="lane" alt="Kata &amp; Robin"></button>
 </div>
 <div class="grid">
 <article><h3 data-t="when"></h3><span data-t="date"></span></article>
@@ -139,15 +156,25 @@ nav div{gap:0 3vw}
 </main>
 <footer>
 <div class="photos">
-  <img loading="lazy" src="moment1.webp" width="1440" height="1152" data-alt="hall" alt="Kata &amp; Robin">
-  <img loading="lazy" src="moment2.webp" width="1440" height="1151" data-alt="sign" alt="Kata &amp; Robin">
+  <button type="button"><img loading="lazy" src="moment1.webp" width="1440" height="1152" data-alt="hall" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="moment2.webp" width="1440" height="1151" data-alt="sign" alt="Kata &amp; Robin"></button>
 </div>
 <div class="subtitle" data-t="bye"></div>Kata &amp; Robin · 18.09.2027</footer>
+<dialog id="viewer" aria-label="Kata &amp; Robin">
+  <img alt="" draggable="false">
+  <output aria-live="polite"></output>
+  <button id="close" autofocus>×</button>
+  <button id="prev">‹</button>
+  <button id="next">›</button>
+</dialog>
 <script>
 // Add the published Google Forms respondent URL after including attendance and dietary questions.
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+  close: ["Close","Fermer","Bezárás"],
+  prev: ["Previous photo","Photo précédente","Előző kép"],
+  next: ["Next photo","Photo suivante","Következő kép"],
   bench: ["Kata and Robin holding hands on a bench","Kata et Robin main dans la main sur un banc","Kata és Robin kézen fogva egy padon"],
   kiss: ["Robin kisses Kata’s forehead","Robin embrasse Kata sur le front","Robin homlokon csókolja Katát"],
   lane: ["Kata and Robin in a sunlit lane","Kata et Robin dans une ruelle ensoleillée","Kata és Robin egy napsütötte kis utcában"],
@@ -219,9 +246,10 @@ function translate(lang) {
   language = languages.includes(lang) ? lang : "en";
   document.documentElement.lang = language;
   document.querySelectorAll("[data-alt]").forEach(img => img.alt = t(img.dataset.alt));
+  document.querySelectorAll("dialog button").forEach(el => el.setAttribute("aria-label",t(el.id)));
   document.title = "Kata & Robin | " + t("date");
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
-  document.querySelectorAll("button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
+  document.querySelectorAll(".languages button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
   const reply = document.createElement(formUrl ? "a" : "p");
   reply.className = formUrl ? "button" : "muted";
   if (formUrl) reply.href = formUrl;
@@ -230,7 +258,7 @@ function translate(lang) {
   timer.innerHTML = t("units").map(unit => "<span><b></b>" + unit + "</span>").join("");
   tick();
 }
-document.querySelectorAll("button").forEach(button => button.onclick = () => {
+document.querySelectorAll(".languages button").forEach(button => button.onclick = () => {
   translate(button.lang);
   try { localStorage.setItem("weddingLang", language); } catch {}
 });
@@ -238,6 +266,45 @@ let preferred;
 try { preferred = localStorage.getItem("weddingLang"); } catch {}
 translate(preferred);
 setInterval(tick, 1000);
+
+const viewer = document.querySelector("#viewer");
+const fullPhoto = viewer.querySelector("img");
+const photos = [...document.querySelectorAll(".photos img")];
+let current = 0;
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length;
+  fullPhoto.src = photos[current].src;
+  fullPhoto.alt = photos[current].alt;
+  viewer.querySelector("output").value = (current + 1) + " / " + photos.length;
+}
+photos.forEach((photo,index) => {
+  photo.parentElement.setAttribute("aria-haspopup","dialog");
+  photo.parentElement.onclick = () => {
+    showPhoto(index);
+    viewer.showModal();
+  };
+});
+viewer.querySelector("#close").onclick = () => viewer.close();
+viewer.querySelector("#prev").onclick = () => showPhoto(current - 1);
+viewer.querySelector("#next").onclick = () => showPhoto(current + 1);
+viewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") showPhoto(current - 1);
+  if (event.key === "ArrowRight") showPhoto(current + 1);
+});
+let start;
+fullPhoto.addEventListener("touchstart", event => {
+  start = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+fullPhoto.addEventListener("touchcancel", () => start = null);
+fullPhoto.addEventListener("touchend", event => {
+  if (!start) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  start = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5 && window.visualViewport?.scale <= 1.01)
+    showPhoto(current + (dx < 0 ? 1 : -1));
+}, {passive:true});
 </script>
 </body>
 </html>
