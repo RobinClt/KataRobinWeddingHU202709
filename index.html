@@ -282,6 +282,14 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 .openingNow .note{z-index:0}
 .sides,.pocket{z-index:1}
 #venue .walk-note{color:var(--olive);font:italic 1.12rem/1.5 Georgia,serif;margin:20px auto 28px}
+/* Settle the accordion layout before scrolling to the selected heading. */
+#travel details::details-content,
+main:has(#travel[open])>details::details-content{transition:opacity .22s ease}
+@media(prefers-reduced-motion:reduce){
+  #travel details::details-content,main:has(#travel[open])>details::details-content{transition:none}
+}
+#travel{overflow-anchor:none}
+body:has(#travel[open])::after{content:"";display:block;height:var(--guide-space,0px)}
 </style>
 
 <link rel="icon" href="kr.svg">
@@ -623,6 +631,27 @@ document.addEventListener("keydown", event => {
 });
 // Preserve direct links to topics inside the folded guide.
 // Older browsers may not implement exclusive details groups.
+const guide = document.getElementById("travel");
+let selectedTopic;
+function fitGuideEnd(){
+  if (!guide.open || !selectedTopic) return;
+  const top = selectedTopic.getBoundingClientRect().top;
+  const bottom = document.querySelector("footer").getBoundingClientRect().bottom;
+  // Give the final topics only the extra scroll distance they need.
+  const space = Math.max(0, Math.ceil(innerHeight - 80 - (bottom - top)));
+  document.body.style.setProperty("--guide-space", space + "px");
+}
+function alignPanel(panel, previousTop) {
+  selectedTopic = guide.contains(panel) ? panel : null;
+  fitGuideEnd();
+  if (previousTop != null) {
+    // When an earlier topic folds, keep the clicked heading under the pointer first.
+    const delta = panel.getBoundingClientRect().top - previousTop;
+    if (Math.abs(delta)>1) window.scrollBy({top:delta,behavior:"instant"});
+  }
+  panel.scrollIntoView({block:"start"});
+}
+window.addEventListener("resize",fitGuideEnd);
 const groups = [...document.querySelectorAll("details[name]")];
 for (const panel of groups) {
   panel.addEventListener("toggle", () => {
@@ -631,8 +660,17 @@ for (const panel of groups) {
       if (other !== panel && other.getAttribute("name") === panel.getAttribute("name")) other.open = false;
     }
   });
-  panel.querySelector("summary").addEventListener("click", () => {
-    if (!panel.open) requestAnimationFrame(() => panel.scrollIntoView({block:"start"}));
+  panel.querySelector("summary").addEventListener("click", event => {
+    if (guide.contains(panel) && panel !== guide) {
+      event.preventDefault();
+      const previousTop = panel.getBoundingClientRect().top;
+      const opening = !panel.open;
+      for (const other of guide.querySelectorAll("details[open]")) other.open = false;
+      panel.open = opening;
+      alignPanel(panel, previousTop);
+    } else if (!panel.open) {
+      requestAnimationFrame(() => alignPanel(panel));
+    }
   });
 }
 function reveal(hash) {
@@ -641,7 +679,7 @@ function reveal(hash) {
   for (let node = target; node; node = node.parentElement) {
     if (node.tagName === "DETAILS") node.open = true;
   }
-  requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
+  requestAnimationFrame(() => alignPanel(target));
 }
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener("click", event => {
