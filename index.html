@@ -157,38 +157,8 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
 .celebration,#reply{text-align:center;padding:32px 0}
 .celebration p{margin:12px auto;max-width:620px}
 #reply .button:disabled{background:var(--olive);cursor:default;letter-spacing:.1em;line-height:1.6}
-#travel{--inset:clamp(12px,4vw,48px)}
-#travel>details{margin:8px var(--inset) 0;padding:0;border:0}
-#travel>details[open]{padding-bottom:18px}
-#travel>details>summary{
-  position:relative;isolation:isolate;overflow:hidden;border-radius:4px;
-  min-height:clamp(46px,6vw,60px);padding:7px 4%;color:white;
-  font-size:clamp(1.05rem,1.7vw,1.4rem);text-shadow:0 1px 4px #180e07,0 0 10px #180e0799;
-  background:#473a2d;text-wrap:balance
-}
-#travel>details>summary:before{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(95deg,#20130ec9,#25170f9c 39%,#281c1233 72%,#2319136b),var(--banner) center var(--focus)/cover
-}
-#travel>details>summary:after{flex:none;color:white;width:28px;text-align:center;font-size:1.28rem;line-height:28px;border:1px solid #fffc;border-radius:50%;background:#27150d88}
-#travel>details>summary:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
-#travel>details>p{margin:18px 0 12px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  #travel>details>summary:before{transition:transform .55s ease}
-  #travel>details>summary:hover:before{transform:scale(1.045)}
-}
-#flight{--banner:url(guide-flight.webp);--focus:61%}
-#airport{--banner:url(guide-airport.webp);--focus:54%}
-#transport{--banner:url(guide-transport.webp);--focus:54%}
-#stay{--banner:url(guide-stay.webp);--focus:44%}
-#tips{--banner:url(guide-tips.webp);--focus:56%}
-#facts{--banner:url(guide-facts.webp);--focus:52%}
-#wines{--banner:url(guide-wines.webp);--focus:60%}
-#landmarks{--banner:url(hu4.webp);--focus:42%}
-#food{--banner:url(hu0.webp);--focus:49%}
-#history{--banner:url(hu3.webp);--focus:47%}
-#balaton{--banner:url(hu1.webp);--focus:44%}
-#travel .eyebrow{margin:32px var(--inset) 12px}
+#travel details{padding:14px 0}
+#travel .eyebrow{margin-top:42px}
 .sights{grid-template-columns:repeat(var(--columns),minmax(0,1fr));margin:22px 0}
 .sights figure{margin:0}
 .sights img{aspect-ratio:3/2;object-fit:cover}
