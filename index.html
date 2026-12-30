@@ -124,11 +124,11 @@ details p{max-width:76ch}
 .photos button{display:block;width:100%;min-width:0;padding:0;cursor:zoom-in}
 .photos button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
 html:has(dialog[open]){overflow:hidden}
-dialog{background:#191513;color:var(--paper);border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
-dialog::backdrop{background:#191513}
-dialog img{width:100%;height:100%;display:block;object-fit:contain;touch-action:pan-y pinch-zoom}
-dialog button,dialog output{position:absolute;background:#18130fcc;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;padding:0;font:32px/1 Georgia,serif}
-dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78px}
+#viewer{background:#191513;color:var(--paper);border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+#viewer::backdrop{background:#191513}
+#viewer img{width:100%;height:100%;display:block;object-fit:contain;touch-action:pan-y pinch-zoom}
+#viewer button,#viewer output{position:absolute;background:#18130fcc;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;padding:0;font:32px/1 Georgia,serif}
+#viewer output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78px}
 #close{right:16px;top:16px}
 #prev,#next{top:calc(50% - 24px)}
 #prev{left:16px}
@@ -225,18 +225,10 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 #rsvp>summary:before{inset:0 0 auto auto;width:clamp(300px,54%,650px);height:auto;aspect-ratio:1199/1312;background:linear-gradient(90deg,#632a25 15%,#632a25cc 44%,#632a251a),url(invitation.png) top right/cover;clip-path:polygon(15% 0,17% 11%,30% 14%,42% 14%,37% 17%,45% 21%,43% 32%,59% 34%,59% 48%,69% 54%,69% 100%,100% 100%,100% 0);transform-origin:top right}
 
 #venue{padding:36px 5%;max-width:1280px}
-.pair{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin:24px auto}
-.pair img{width:100%;height:clamp(210px,28vw,370px);object-fit:cover}
-.pair img:last-child{object-position:center 25%}
 #venue h2{margin-bottom:8px}
 #venue .grid{text-align:left}
-.route{background:#eee7d7;padding:25px;margin:28px auto;display:flex;align-items:center;justify-content:center;gap:1em;font:1.1rem Georgia,serif}
-.route span{flex:1}
-.route em{color:var(--wine);font:italic 1.15rem Georgia,serif}
-.route em:after{content:" ⟶"}
 #venue iframe{width:100%;height:330px;border:none}
 .resources{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-top:12px}
-@media(max-width:650px){.pair{grid-template-columns:1fr}.pair img:last-child{height:150px}.route{flex-direction:column}.route em:after{content:" ↓"}}
 
 #venue{border-top:1px solid var(--line);padding-inline:clamp(0px,2vw,24px)}
 #venue .button{display:block;width:fit-content;margin:22px auto 0}
@@ -245,11 +237,88 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 #rsvp>summary:before{opacity:.68}
 #rsvp>summary:after{flex:none}
 @media(max-width:600px){#rsvp>summary{font-size:clamp(1.25rem,5.6vw,1.55rem)}}
+#invitation{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;overflow:auto;isolation:isolate;color:#492d22;background:radial-gradient(ellipse at 42% 34%,#fffcf5,#f6ebdc 76%,#e9d8bd)}
+#invitation::backdrop{background:transparent}
+#invitation[open]{display:grid}
+#invitation:before,#invitation:after{content:"";position:absolute;inset:0 0 auto auto;z-index:-1;pointer-events:none;width:min(42vw,610px,63vh);aspect-ratio:1199/1312;background:url(invitation.png) top right/cover;clip-path:polygon(15% 0,17% 11%,30% 14%,42% 14%,37% 17%,45% 21%,43% 32%,59% 34%,59% 48%,69% 54%,78% 53%,85% 72%,97% 78%,100% 78%,100% 0);mix-blend-mode:multiply;filter:brightness(1.075)}
+#invitation:after{inset:auto auto 0 0;transform:rotate(180deg)}
+.inviteWrap{--w:min(79vw,68vh,620px);text-align:center;align-self:center;justify-self:center;position:relative;padding:70px 0 50px}
+#invitation .languages{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;gap:12px}
+.invTitle{font:clamp(2.6rem,min(10vw,8vh),5.6rem)/1.1 Georgia,serif;letter-spacing:-.05em}
+.invTitle i,.note i{font-size:.77em;color:var(--rust)}
+.when{color:var(--olive);letter-spacing:.25em;font:500 .85rem system-ui;letter-spacing:.24em;margin:15px auto clamp(28px,5vh,52px)}
+.opening{padding:0;display:block;margin:auto;perspective:1600px;outline:none;width:var(--w);color:var(--wine)}
+.envelope{position:relative;display:block;width:100%;aspect-ratio:1.6;border-radius:4px;background:linear-gradient(180deg,#b8946a,#ebd6b7);box-shadow:0 2px 3px #71481c5c,0 13px 22px -9px #46200a61,0 32px 56px -23px #6c461957;isolation:isolate;container-type:inline-size}
+.sides,.pocket,.lid,.lid:before,.note,.envelope:after{inset:0;position:absolute;border-radius:4px}
+.sides{background:linear-gradient(100deg,#f6e5cb,#f8ebd4 45%,#e6c9a2);clip-path:polygon(0 0,50% 62%,100% 0,100% 100%,0 100%)}
+.pocket{filter:drop-shadow(0 -1px 2px #80592f40)}
+.pocket:before{content:"";position:absolute;inset:0;background:linear-gradient(168deg,#fff8eb 16%,#f6e5c7 85%);clip-path:polygon(0 99%,48% 41%,52% 41%,100% 99%,100% 100%,0 100%)}
+.lid{transform-origin:top;z-index:3;filter:drop-shadow(0 3px 3px #6a3d1752)}
+.lid:before{content:"";background:linear-gradient(156deg,#fffaf0 0%,#f5e5c9 62%,#ddba89 100%);clip-path:polygon(0 0,100% 0,100% 1%,52% 61%,50% 62%,48% 61%,0 1%)}
+.envelope:after,.inviteWrap:before{content:"";position:absolute;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23paper)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");opacity:.34;mix-blend-mode:multiply;z-index:4}
+.inviteWrap:before{position:fixed;inset:0;opacity:.1}
+.wax{position:absolute;width:22%;left:39%;top:37%;z-index:5;filter:drop-shadow(1px 5px 4px #48121360);transition:transform .35s}
+@media(hover:hover){.opening:hover .wax{transform:scale(1.075) rotate(-5deg)}}
+.note{inset:3% 4%;background:#fffcf5;box-shadow:inset 0 0 0 1px #dcc2a4;outline:1px solid #c9ab7f;outline-offset:-10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;font:8cqw Georgia,serif}
+.note small{font:2.4cqw system-ui;letter-spacing:.22em;color:#61674b}
+.note em{font-size:4.7cqw;color:var(--rust)}
+#unseal{display:inline-flex;align-items:center;gap:16px;margin-top:clamp(32px,6vh,60px);font:italic clamp(1.1rem,2.4vw,1.55rem) Georgia,serif}
+#unseal:before,#unseal:after{content:"";height:1px;width:min(8vw,52px);background:#bb845a}
+@media(max-width:650px){#invitation:after,#invitation:before{width:min(68vw,39vh)}.inviteWrap{--w:min(84vw,65vh);padding:56px 0 20px}#invitation .languages{gap:4px}}
+@media(max-height:550px){.inviteWrap{--w:48vh;padding:40px 0 10px}.invTitle{font-size:8vh}.when{margin:4px auto 10px;font-size:10px}#unseal{margin-top:16px;font-size:16px;white-space:nowrap}.opening{width:auto}.envelope{width:var(--w);margin:auto}}
+#invitation.openingNow{animation:fadeOut .55s 1.65s both;pointer-events:none}
+.openingNow .invTitle,.openingNow .when,.openingNow #unseal,.openingNow .languages{animation:fadeOut .32s both}
+.openingNow .wax{animation:release .46s both}
+.openingNow .lid{animation:flipLid .74s .21s both}
+.openingNow .envelope{animation:lower 1.65s .22s both}
+.openingNow .note{animation:lift 1.1s .77s both}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes release{to{transform:translateY(-28%) scale(1.25) rotate(-14deg);opacity:0}}
+@keyframes flipLid{0%{transform:perspective(1200px) rotateX(0)}49%{z-index:3}50%,100%{z-index:-1}100%{transform:perspective(1200px) rotateX(180deg)}}
+@keyframes lower{0%{transform:translateY(0)}46%,70%{transform:translateY(18%)}100%{transform:translateY(68%)}}
+@keyframes lift{0%{transform:translateY(0)}56%{transform:translateY(-85%)}100%{transform:translateY(-124%) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){#invitation *{animation:none!important;transition:none!important}}
+.opening:focus-visible #unseal{text-decoration:underline;text-underline-offset:6px}
+.openingNow .note{z-index:0}
+.sides,.pocket{z-index:1}
+#venue .walk-note{color:var(--olive);font:italic 1.12rem/1.5 Georgia,serif;margin:20px auto 28px}
 </style>
 
 <link rel="icon" href="kr.svg">
 </head>
 <body id="top">
+<dialog id="invitation" aria-labelledby="inviteNames">
+<div class="inviteWrap">
+<span class="languages"><button lang="en" aria-label="English">EN</button><button lang="fr" aria-label="Français">FR</button><button lang="hu" aria-label="Magyar">HU</button></span>
+<div class="invTitle" id="inviteNames">Kata <i>&amp;</i> Robin</div>
+<p class="when">18 · 09 · 2027</p>
+<button type="button" class="opening" aria-labelledby="unseal">
+<span class="envelope" aria-hidden="true">
+<span class="note"><span>Kata <i>&amp;</i> Robin</span><small>18 · 09 · 2027</small><em>Budapest</em></span>
+<span class="sides"></span><span class="pocket"></span><span class="lid"></span>
+<svg class="wax" viewBox="0 0 200 200" aria-hidden="true">
+<defs>
+<linearGradient id="edge" x2=".6" y2="1"><stop stop-color="#f19b86"/><stop offset=".14" stop-color="#ae3839"/><stop offset=".51" stop-color="#711423"/><stop offset=".88" stop-color="#480a19"/><stop offset="1" stop-color="#81242c"/></linearGradient>
+<radialGradient id="waxRed" cx=".35" cy=".25" r=".78"><stop stop-color="#c85750"/><stop offset=".48" stop-color="#96212e"/><stop offset=".9" stop-color="#681326"/><stop offset="1" stop-color="#8f2530"/></radialGradient>
+<linearGradient id="shine" x2=".3" y2="1"><stop stop-color="#651222"/><stop offset=".42" stop-color="#b73539"/><stop offset=".84" stop-color="#ed8875"/><stop offset="1" stop-color="#8e262d"/></linearGradient>
+<linearGradient id="leafGold" x2=".46" y2="1"><stop stop-color="#ecbc7e"/><stop offset=".45" stop-color="#fff0b9"/><stop offset="1" stop-color="#d29556"/></linearGradient>
+<path id="waxEdge" d="M101 6C116 6 120 12 135 14S153 26 161 32Q180 42 184 64C186 74 195 80 192 99S195 117 185 134C180 143 179 158 163 164C153 169 152 183 131 185C116 187 107 198 88 191C76 187 64 193 50 179S31 170 23 151S8 135 10 114C11 101 2 89 11 72S11 50 29 40S43 20 64 17Q85 4 101 6Z"/>
+<g id="stamp"><circle cx="100" cy="100" r="68" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="100" cy="100" r="63" stroke="currentColor" stroke-width="1" stroke-dasharray="1 4" fill="none"/>
+<g font-family="Georgia,serif" text-anchor="middle" fill="currentColor"><text x="66" y="115" font-size="49">K</text><text x="100" y="113" font-style="italic" font-size="29">&amp;</text><text x="134" y="115" font-size="49">R</text></g>
+<g id="sprout" fill="currentColor"><path d="M100 77Q91 62 100 52Q109 62 100 77M96 77Q82 76 79 63Q92 64 96 77M104 77Q118 76 121 63Q108 64 104 77"/></g><use href="#sprout" transform="rotate(180 100 100)"/></g>
+</defs>
+<use href="#waxEdge" fill="#430616" y="4"/>
+<use href="#waxEdge" fill="url(#waxRed)" stroke="url(#edge)" stroke-width="5"/>
+<circle cx="100" cy="100" r="79" fill="url(#waxRed)" stroke="url(#shine)" stroke-width="8"/>
+<circle cx="100" cy="100" r="74" fill="none" stroke="url(#edge)" stroke-width="3"/>
+<use href="#stamp" y="2" color="#4d0714"/>
+<use href="#stamp" color="#f0c485"/>
+</svg>
+</span>
+<span id="unseal" data-t="unseal"></span>
+</button>
+</div>
+</dialog>
 <nav>
 <a class="brand" href="#">K &amp; R</a>
 <button id="toggle" aria-expanded="false" aria-controls="links"><span data-t="menu"></span><i></i></button>
@@ -263,7 +332,7 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 <p class="date" data-t="date"></p>
 <p class="place" data-t="place"></p>
 <div id="count" role="timer"></div>
-<a class="cal" href="wedding.ics" download data-t="calendar"></a><a href="#wedding" class="down" aria-label="Wedding">↓</a>
+<a class="cal" href="wedding.ics" download="wedding.ics" data-t="calendar"></a><a href="#wedding" class="down" aria-label="Wedding">↓</a>
 </header>
 <a class="rsvp-shortcut" href="#rsvp" aria-controls="rsvp">
   <svg width="19" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -299,8 +368,7 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 
 <a class="button" href="https://maps.app.goo.gl/MusunqWbyuGGQtab7" data-t="directions"></a>
 <div class="grid"><article><h3 data-t="bus"></h3><span data-t="busInfo"></span></article><article><h3 data-t="tram"></h3><span data-t="tramInfo"></span></article><article><h3 data-t="park"></h3><span data-t="parkInfo"></span></article></div>
-<div class="route"><span data-t="entrance"></span><em>700 m</em><span data-t="onFoot"></span><em>10–15 min</em><span>Café Ponyvaregény</span></div>
-<div class="pair"><img src="bay.webp" alt="Kopaszi-gát"><img src="cafe.webp" alt="Café Ponyvaregény"></div>
+<p class="walk-note" data-t="walkNote"></p>
 <iframe loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10789.810291071431!2d19.04733832035625!3d47.46160955195656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dd0bdc31111b%3A0x3122d2afabf74410!2zQ2Fmw6kgUG9ueXZhcmVnw6lueQ!5e0!3m2!1shu!2shu!4v1781270234432!5m2!1shu!2shu" title="Café Ponyvaregény · Budapest" referrerpolicy="no-referrer-when-downgrade"></iframe>
 <p class="muted" data-t="check"></p>
 <div class="resources"><a href="https://go.bkk.hu/">BudapestGO</a><a href="https://budapart.hu/en/parking" data-t="fees"></a><a href="https://cafeponyvaregeny.hu/">Café Ponyvaregény</a></div>
@@ -387,7 +455,7 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 </details>
 </main>
 <footer><div class="subtitle" data-t="bye"></div><span data-t="love"></span><br><span class="brand">Kata &amp; Robin</span>
-<p><a class="muted" href="credits.html" data-t="credits">Photo credits</a></p></footer>
+<p><a class="muted" href="credits.html" data-t="credits">Photo credits</a></p><button class="replay" data-t="replay"></button></footer>
 <dialog id="viewer" aria-label="Kata &amp; Robin">
   <img alt="" draggable="false">
   <output aria-live="polite"></output>
@@ -400,16 +468,17 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+  unseal: ["Open your invitation","Ouvrir l’invitation","Meghívó megnyitása"],
+  replay: ["Replay invitation","Revoir l’invitation","Meghívó újrajátszása"],
 venueLabel: ["Getting there","Comment venir","Megközelítés"],
 directions: ["Get directions","Voir l’itinéraire","Útvonaltervezés"],
 bus: ["Bus · 107 / 154","Bus · 107 / 154","Busz · 107 / 154"],
 tram: ["Tram · 1","Tram · 1","Villamos · 1"],
 park: ["Parking","Stationnement","Parkolás"],
-busInfo: ["Get off at Infopark. The café is about 300 m from the bus stop.","Descendez à Infopark. Le café se trouve à environ 300 m de l’arrêt de bus.","Az Infopark megállótól körülbelül 300 méterre van a kávézó."],
-tramInfo: ["Get off at Infopark and walk about 400 m to the café.","Descendez à Infopark et marchez environ 400 m jusqu’au café.","Az Infopark megállótól körülbelül 400 métert kell sétálni."],
-parkInfo: ["Use the paid Kopaszi-gát car park near the Buda end of Rákóczi Bridge.","Utilisez le parking payant de Kopaszi-gát, côté Buda du pont Rákóczi.","A Kopaszi-gát fizetős parkolóját a Rákóczi híd budai hídfőjénél találjátok."],
-entrance: ["Kopaszi-gát car park","Parking de Kopaszi-gát","Kopaszi-gáti parkoló"],
-onFoot: ["Walk into the park","À pied dans le parc","Séta a parkban"],
+busInfo: ["Get off at Infopark.","Descendez à l’arrêt Infopark.","Az Infopark megállónál szálljatok le."],
+tramInfo: ["Get off at Infopark.","Descendez à l’arrêt Infopark.","Az Infopark megállónál szálljatok le."],
+parkInfo: ["Use the paid Kopaszi-gát car park near Rákóczi Bridge and walk about 700 m to the café.","Garez-vous au parking payant de Kopaszi-gát, près du pont Rákóczi, puis marchez environ 700 m jusqu’au café.","Parkoljatok a Rákóczi híd melletti fizetős Kopaszi-gáti parkolóban. Innen körülbelül 700 méter séta a kávézó."],
+walkNote: ["There’s a short walk to the café. If you need a lift, we can arrange a golf cart.","Le café est à quelques minutes à pied. Si besoin, nous pouvons prévoir une voiturette de golf.","A kávézóig egy kicsit sétálni kell. Ha szükségetek van rá, szívesen szervezünk golfkocsis transzfert."],
 check: ["Check routes and fees before you travel.","Vérifiez les lignes et les tarifs avant votre départ.","Indulás előtt ellenőrizzétek a járatokat és a díjakat."],
 fees: ["Parking rates","Tarifs du parking","Parkolási díjak"],
 
@@ -512,7 +581,7 @@ function translate(lang) {
   language = languages.includes(lang) ? lang : "en";
   document.documentElement.lang = language;
   document.querySelectorAll("[data-alt]").forEach(img => img.alt = t(img.dataset.alt));
-  document.querySelectorAll("dialog button").forEach(el => el.setAttribute("aria-label",t(el.id)));
+  document.querySelectorAll("#viewer button").forEach(el => el.setAttribute("aria-label",t(el.id)));
   document.title = "Kata & Robin | " + t("date");
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll(".languages button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
@@ -625,6 +694,29 @@ fullPhoto.addEventListener("touchend", event => {
     showPhoto(current + (dx < 0 ? 1 : -1));
 }, {passive:true});
 
+const invitation = document.getElementById("invitation");
+const openInvitation = document.querySelector(".opening");
+const onOpen = () => {
+  invitation.close();
+  invitation.classList.remove("openingNow");
+  document.querySelector("nav .brand").focus({preventScroll:true});
+};
+function replayInvitation(){
+  window.scrollTo({top:0,behavior:"instant"});
+  invitation.classList.remove("openingNow");
+  invitation.showModal();
+  openInvitation.focus({preventScroll:true});
+}
+document.querySelector(".replay").onclick = replayInvitation;
+openInvitation.onclick = () => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) onOpen();
+  else invitation.classList.add("openingNow");
+};
+invitation.addEventListener("animationend", e => {
+  if (e.target===invitation && e.animationName==="fadeOut") onOpen();
+});
+invitation.oncancel = e=>{e.preventDefault();onOpen()};
+if (!location.hash && typeof invitation.showModal === "function") replayInvitation();
 </script>
 </body>
 </html>
