@@ -176,6 +176,21 @@ button[lang]::before{
 .languages button[lang="en"]::before{background:center/cover url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2040%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h60v40H0z%22%2F%3E%3Cpath%20d%3D%22M0%200l60%2040M0%2040L60%200%22%20stroke%3D%22white%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%200l30%2020H24L0%204zM60%2040L30%2020h6l24%2016zM0%2040l30-20v4L6%2040zM60%200L30%2020v-4L54%200z%22%20fill%3D%22%23c8102e%22%2F%3E%3Cpath%20d%3D%22M30%200v40M0%2020h60%22%20stroke%3D%22white%22%20stroke-width%3D%2213.33%22%2F%3E%3Cpath%20d%3D%22M30%200v40M0%2020h60%22%20stroke%3D%22%23c8102e%22%20stroke-width%3D%228%22%2F%3E%3C%2Fsvg%3E")}
 @media(max-width:360px){.languages button{padding-inline:3px;min-width:34px}}
 #food .tastes,#wines .tastes{margin:22px 0}
+html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.rsvp-shortcut{
+  position:fixed;z-index:4;
+  right:calc(clamp(14px,2.4vw,32px) + env(safe-area-inset-right));
+  bottom:calc(clamp(14px,2.4vw,32px) + env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:9px;min-height:48px;
+  padding:12px 20px;border-radius:32px;background:var(--wine);color:#fffaf3;
+  box-shadow:0 3px 14px #48241e33;border:1px solid #fffaf366;
+  text-decoration:none;font-size:.88rem;font-weight:550;letter-spacing:.04em;
+}
+@media(max-width:400px){.rsvp-shortcut{padding:10px 14px;gap:6px;font-size:.81rem}}
+.rsvp-shortcut:hover{background:var(--rust)}
+.rsvp-shortcut:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+body:has(dialog[open]) .rsvp-shortcut{visibility:hidden}
 </style>
 </head>
 <body>
@@ -194,6 +209,12 @@ button[lang]::before{
 <div id="count" role="timer"></div>
 <a class="button" href="#wedding" data-t="discover"></a>
 </header>
+<a class="rsvp-shortcut" href="#rsvp" aria-controls="rsvp">
+  <svg width="19" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <rect x="1" y="1.5" width="20" height="15" rx="2"/><path d="m2 3 9 7 9-7"/>
+  </svg>
+  <span data-t="replyNav">RSVP</span>
+</a>
 <main>
 <details id="wedding" name="main-sections"><summary data-t="wedding"></summary>
 <div class="celebration"><p class="story" data-t="story"></p>
