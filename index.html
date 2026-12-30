@@ -167,12 +167,13 @@ main>details[open]>summary{border-bottom:1px solid var(--line)}
   .sights{grid-template-columns:1fr}
   .sights img{aspect-ratio:16/9}
 }
-.languages button[lang="fr"]::before,.languages button[lang="hu"]::before{
+button[lang]::before{
   content:"";width:21px;height:14px;margin-right:5px;border-radius:1px;
   box-shadow:0 0 0 1px #392d211c;
 }
 .languages button[lang="fr"]::before{background:linear-gradient(to right,#002395 33.333%,white 33.333% 66.667%,#ed2939 66.667%)}
 .languages button[lang="hu"]::before{background:linear-gradient(#ce2939 33.333%,white 33.333% 66.667%,#477050 66.667%)}
+.languages button[lang="en"]::before{background:center/cover url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2040%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h60v40H0z%22%2F%3E%3Cpath%20d%3D%22M0%200l60%2040M0%2040L60%200%22%20stroke%3D%22white%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%200l30%2020H24L0%204zM60%2040L30%2020h6l24%2016zM0%2040l30-20v4L6%2040zM60%200L30%2020v-4L54%200z%22%20fill%3D%22%23c8102e%22%2F%3E%3Cpath%20d%3D%22M30%200v40M0%2020h60%22%20stroke%3D%22white%22%20stroke-width%3D%2213.33%22%2F%3E%3Cpath%20d%3D%22M30%200v40M0%2020h60%22%20stroke%3D%22%23c8102e%22%20stroke-width%3D%228%22%2F%3E%3C%2Fsvg%3E")}
 @media(max-width:360px){.languages button{padding-inline:3px;min-width:34px}}
 #food .tastes,#wines .tastes{margin:22px 0}
 </style>
