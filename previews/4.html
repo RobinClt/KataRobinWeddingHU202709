@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kata &amp; Robin | 18 September 2027</title>
+<style>
+:root{--paper:#faf3e9;--ink:#39362b;--rust:#aa4518;--olive:#58603f;--line:#dbcbb8;--wine:#712f34}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+h1,h2,h3,.brand,.date,footer,summary{font:400 1.6rem/1.2 Georgia,serif}
+a{color:var(--rust);text-underline-offset:4px}
+nav,nav div,.languages{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,44px)}
+nav{justify-content:space-between;padding:18px 6%;border-bottom:1px solid var(--line);font-size:.9rem}
+nav a{text-decoration:none;color:inherit}
+.brand,nav a:hover{color:var(--rust)}
+.languages{gap:4px}
+button{color:inherit;background:none;border:none;padding:9px 6px;font:inherit;font-size:.8rem;cursor:pointer}
+button[aria-pressed=true]{color:var(--rust);box-shadow:inset 0 -1px}
+header{position:relative;isolation:isolate;text-align:center;padding:clamp(90px,9vw,155px) 12px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse,#fffaf3,var(--paper) 76%)}
+header:before,header:after{content:"";position:absolute;right:0;top:0;width:min(42vw,550px);aspect-ratio:1199/1312;max-height:100%;background:url(../invitation.png) top right/100% auto no-repeat;z-index:-1;filter:brightness(1.065);mix-blend-mode:multiply;clip-path:polygon(15% 0,17% 11%,30% 14%,42% 14%,37% 17%,45% 21%,43% 32%,59% 34%,59% 48%,69% 54%,78% 53%,85% 72%,97% 78%,100% 78%,100% 0)}
+header:after{inset:auto auto 0 0;transform:rotate(180deg)}
+.eyebrow,#count, .button{font-size:.73rem;text-transform:uppercase;letter-spacing:.18em;color:var(--olive);font-weight:550}
+header .eyebrow:before,header .eyebrow:after{content:"";display:inline-block;width:3em;height:1px;background:#bc825c;vertical-align:middle;margin:0 1.3em}
+h1{font-size:clamp(3rem,8.6vw,8rem);letter-spacing:-.05em;line-height:1.1;margin:24px 0 16px}
+i,.subtitle{color:var(--rust);font-style:italic}
+h1 i{font-size:.78em}
+.subtitle{font:italic clamp(1.4rem,2.4vw,2.1rem) Georgia,serif;margin:0 0 32px}
+.date{font-size:clamp(1.16rem,2vw,1.65rem);margin:0;color:var(--wine)}
+.place{margin:9px 0 0;font:1.15rem Georgia,serif}
+#count{display:flex;justify-content:center;margin:35px auto;font-size:.63rem;letter-spacing:.12em}
+#count span{padding:0 clamp(10px,2vw,32px)}
+#count span+span{border-left:1px solid var(--line)}
+b{display:block;font:2rem Georgia,serif;letter-spacing:0;margin-bottom:5px}
+.button{display:inline-block;background:var(--rust);color:white;text-decoration:none;padding:15px 26px;border-radius:3px}
+.button:hover{background:var(--wine)}
+section,footer{max-width:980px;margin:auto;padding:74px 24px;text-align:center}
+section+section,footer{border-top:1px solid var(--line)}
+h2{font-size:clamp(2.2rem,4vw,3.3rem);margin:10px 0 24px;color:var(--wine)}
+h3{margin:0 0 12px;color:var(--olive)}
+section>p{max-width:610px;margin:18px auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:38px auto}
+article{border-top:1px solid var(--line);padding-top:25px}
+.travel{grid-template-columns:repeat(2,1fr);text-align:left;gap:38px}
+.muted{color:#696153;font-size:.92rem}
+details{text-align:left;border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-size:1.3rem}
+footer{font-size:1rem}
+@media(max-width:800px){
+nav{flex-wrap:wrap;gap:10px;padding:10px 4%;font-size:.8rem}
+nav div{order:3;width:100%;flex-wrap:wrap;gap:6px 4vw}
+header{padding:25vw 8px}
+header:before,header:after{width:55vw}
+.grid,.travel{grid-template-columns:1fr;gap:22px}
+section{padding:48px 22px}
+#count{font-size:.57rem;letter-spacing:.04em}
+#count span{padding:0 2.7vw}
+header .eyebrow:before,header .eyebrow:after{width:1.6em;margin:0 .7em}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.3vw,16px);margin:36px auto 0}
+.photos img{display:block;width:100%;height:auto;border-radius:3px}
+.portraits{grid-template-columns:3fr 5fr 3fr}
+.portraits img{height:100%;min-height:0;object-fit:cover}
+.portraits button:first-child,.portraits button:last-child{aspect-ratio:3/4}
+.portraits button:nth-child(2){aspect-ratio:5/4}
+footer .photos{margin:0 auto 42px}
+nav a,.languages button{min-height:40px;display:inline-flex;align-items:center}
+.languages button{justify-content:center;min-width:40px}
+@media(min-width:601px) and (max-width:800px){
+header{padding:18vw 12px}
+header:before,header:after{width:44vw}
+.travel{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+.portraits{grid-template-columns:repeat(2,minmax(0,1fr))}
+.portraits button:nth-child(2){grid-area:1/1/2/3;aspect-ratio:3/2}
+footer .photos{grid-template-columns:1fr}
+nav div{gap:0 3vw}
+}
+html{scroll-padding-top:80px}
+nav{position:sticky;top:0;background:var(--paper);z-index:5;padding:10px 4%;gap:12px}
+#toggle{display:none}
+#links{gap:2vw}
+.story{font:italic 1.6rem/1.35 Georgia,serif;color:var(--rust)}
+dl{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:32px auto}
+dl div{flex:1 1 190px}
+dt{color:var(--wine);font:1.55rem Georgia,serif}
+dd{margin:6px 0}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:5px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:1.6rem Georgia;color:var(--rust)}
+details[open] summary:after{transform:rotate(45deg)}
+details p{max-width:76ch}
+.maps{display:flex;flex-wrap:wrap;gap:6px 24px;margin:12px 0}
+.maps a{padding:7px 0}
+.maps a:after{content:" ↗";font-size:.8em}
+@media(max-width:1050px){
+  nav{font-size:.92rem;flex-wrap:nowrap}
+  #toggle{display:flex;align-items:center;gap:10px;order:3;min-height:44px}
+  #toggle i{width:18px;height:8px;border-block:1px solid}
+  #toggle[aria-expanded=true] i{height:1px;border-bottom:0}
+  #links{position:absolute;inset:100% 0 auto;width:100%;display:grid;gap:0;background:var(--paper);visibility:hidden;opacity:0;transform:translateY(-8px);border-bottom:1px solid var(--line);max-height:70dvh;overflow:auto;justify-content:stretch}
+  #links a{padding:12px 5%;border-top:1px solid var(--line)}
+  #toggle[aria-expanded=true]+#links{visibility:visible;opacity:1;transform:none}
+}
+@media(max-width:480px){
+ nav{gap:3px;padding:6px 3%}
+ .languages{gap:0}
+ nav .brand{font-size:1.23rem}
+ #toggle{gap:6px}
+ dl{display:grid;gap:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #links{transition:opacity .22s,transform .25s,visibility .25s}
+  summary:after{transition:transform .25s}
+  @supports (interpolate-size:allow-keywords){
+    details{interpolate-size:allow-keywords}
+    details::details-content{height:0;overflow:hidden;opacity:0;transition:height .32s ease,opacity .28s,content-visibility .32s allow-discrete}
+    details[open]::details-content{height:auto;opacity:1}
+  }
+}
+.photos button{display:block;width:100%;min-width:0;padding:0;cursor:zoom-in}
+.photos button:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+html:has(dialog[open]){overflow:hidden}
+dialog{background:#191513;color:var(--paper);border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+dialog::backdrop{background:#191513}
+dialog img{width:100%;height:100%;display:block;object-fit:contain;touch-action:pan-y pinch-zoom}
+dialog button,dialog output{position:absolute;background:#18130fcc;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;padding:0;font:32px/1 Georgia,serif}
+dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78px}
+#close{right:16px;top:16px}
+#prev,#next{top:calc(50% - 24px)}
+#prev{left:16px}
+#next{right:16px}
+@media(max-width:650px) and (orientation:portrait){
+  #prev,#next{top:auto;bottom:max(20px,env(safe-area-inset-bottom))}
+  #prev{left:calc(50% - 62px)}
+  #next{right:calc(50% - 62px)}
+}
+.topics{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;margin-bottom:20px}
+.topics a{padding:10px 0}
+#food,#history{text-align:left;padding-block:32px}
+#food h3,#history h3{font-size:2rem;color:var(--wine);margin-bottom:22px}
+.tastes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.tastes h4,#history span{font:italic 1.35rem Georgia,serif;color:var(--rust);margin:0}
+.tastes p{margin:8px 0 0}
+#history{border-bottom:1px solid var(--line)}
+#history div{display:grid;grid-template-columns:140px 1fr;gap:8px;margin-top:24px}
+#history p{margin:0;max-width:70ch}
+@media(max-width:650px){.tastes,#history div{grid-template-columns:1fr}.tastes{gap:20px}}
+main{max-width:980px;padding:32px clamp(18px,4vw,36px);margin:auto}
+main>details{padding:0}
+main>details>summary{font-size:clamp(1.8rem,4vw,3rem);color:var(--wine);padding:26px 0}
+main>details>summary:after{font-size:2rem;color:var(--rust)}
+main>details[open]>summary{border-bottom:1px solid var(--line)}
+.celebration,#reply{text-align:center;padding:32px 0}
+.celebration p{margin:12px auto;max-width:620px}
+#reply .button:disabled{background:var(--olive);cursor:default;letter-spacing:.1em;line-height:1.6}
+#travel details{padding:14px 0}
+#travel .eyebrow{margin-top:42px}
+.sights{grid-template-columns:repeat(var(--columns),minmax(0,1fr));margin:22px 0}
+.sights figure{margin:0}
+.sights img{aspect-ratio:3/2;object-fit:cover}
+.sights figcaption{font-size:.77rem;line-height:1.6;margin:8px 0}
+.sights strong{display:block;color:var(--olive);font:1.2rem Georgia,serif;margin-bottom:6px}
+@media(max-width:620px){
+  .sights{grid-template-columns:1fr}
+  .sights img{aspect-ratio:16/9}
+}
+button[lang]::before{
+  content:"";width:21px;height:14px;margin-right:5px;border-radius:1px;
+  box-shadow:0 0 0 1px #392d211c;
+}
+.languages button[lang="fr"]::before{background:linear-gradient(to right,#002395 33.333%,white 33.333% 66.667%,#ed2939 66.667%)}
+.languages button[lang="hu"]::before{background:linear-gradient(#ce2939 33.333%,white 33.333% 66.667%,#477050 66.667%)}
+.languages button[lang="en"]::before{background:center/cover url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2040%22%3E%3Cpath%20fill%3D%22%23012169%22%20d%3D%22M0%200h60v40H0z%22%2F%3E%3Cpath%20d%3D%22M0%200l60%2040M0%2040L60%200%22%20stroke%3D%22white%22%20stroke-width%3D%228%22%2F%3E%3Cpath%20d%3D%22M0%200l30%2020H24L0%204zM60%2040L30%2020h6l24%2016zM0%2040l30-20v4L6%2040zM60%200L30%2020v-4L54%200z%22%20fill%3D%22%23c8102e%22%2F%3E%3Cpath%20d%3D%22M30%200v40M0%2020h60%22%20stroke%3D%22white%22%20stroke-width%3D%2213.33%22%2F%3E%3Cpath%20d%3D%22M30%200v40M0%2020h60%22%20stroke%3D%22%23c8102e%22%20stroke-width%3D%228%22%2F%3E%3C%2Fsvg%3E")}
+@media(max-width:360px){.languages button{padding-inline:3px;min-width:34px}}
+#food .tastes,#wines .tastes{margin:22px 0}
+html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.rsvp-shortcut{
+  position:fixed;z-index:4;
+  right:calc(clamp(14px,2.4vw,32px) + env(safe-area-inset-right));
+  bottom:calc(clamp(14px,2.4vw,32px) + env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:9px;min-height:48px;
+  padding:12px 20px;border-radius:32px;background:var(--wine);color:#fffaf3;
+  box-shadow:0 3px 14px #48241e33;border:1px solid #fffaf366;
+  text-decoration:none;font-size:.88rem;font-weight:550;letter-spacing:.04em;
+}
+@media(max-width:400px){.rsvp-shortcut{padding:10px 14px;gap:6px;font-size:.81rem}}
+.rsvp-shortcut:hover{background:var(--rust)}
+.rsvp-shortcut:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+body:has(dialog[open]) .rsvp-shortcut{visibility:hidden}
+.preview{background:#453f30;color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:0 4%;font:12px system-ui}
+.preview a{display:inline-block;padding:10px 8px;text-decoration:none;color:inherit}
+.preview a[aria-current],.preview a:hover{background:#faf3e929;text-decoration:underline}
+.preview a:first-child{padding-left:5px}
+.preview span{white-space:nowrap}
+@media(max-width:420px){.preview{font-size:11px;padding:0 2%}.preview a{padding:10px 6px}}
+@media(prefers-reduced-motion:no-preference){a,button{transition:background-color .25s,color .25s}}
+header{padding:42px 12px}header h1{font-size:clamp(2.6rem,6vw,5rem);margin:8px 0}header:before,header:after,header .button,header .subtitle,header .place,header .eyebrow,#count{display:none}
+#venue{padding:36px 5%;max-width:1280px}
+.pair{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin:24px auto}
+.pair img{width:100%;height:clamp(210px,28vw,370px);object-fit:cover}
+.pair img:last-child{object-position:center 25%}
+#venue h2{margin-bottom:8px}
+#venue .grid{text-align:left}
+.route{background:#eee7d7;padding:25px;margin:28px auto;display:flex;align-items:center;justify-content:center;gap:1em;font:1.1rem Georgia,serif}
+.route span{flex:1}
+.route em{color:var(--wine);font:italic 1.15rem Georgia,serif}
+.route em:after{content:" ⟶"}
+#venue iframe{width:100%;height:330px;border:none}
+.resources{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-top:12px}
+@media(max-width:650px){.pair{grid-template-columns:1fr}.pair img:last-child{height:150px}.route{flex-direction:column}.route em:after{content:" ↓"}}
+</style>
+
+</head>
+<body id="top">
+<aside class="preview"><a href="./" data-t="compare"></a><span><a href="1.html" aria-label="Preview 1">01</a><a aria-current="page" href="4.html" aria-label="Preview 4">04</a><a href="5.html" aria-label="Preview 5">05</a><a href="6.html" aria-label="Preview 6">06</a><a href="8.html" aria-label="Preview 8">08</a></span></aside>
+<nav>
+<a class="brand" href="#">K &amp; R</a>
+<button id="toggle" aria-expanded="false" aria-controls="links"><span data-t="menu"></span><i></i></button>
+<div id="links"><a href="#venue" data-t="venueLabel"></a><a href="#wedding" data-t="wedding"></a><a href="#rsvp" data-t="replyNav">RSVP</a><a href="#travel" data-t="travel"></a></div>
+<span class="languages"><button lang="en" aria-label="English">EN</button><button lang="fr" aria-label="Français">FR</button><button lang="hu" aria-label="Magyar">HU</button></span>
+</nav>
+<header>
+<div class="eyebrow" data-t="save"></div>
+<h1>Kata <i>&amp;</i> Robin</h1>
+<p class="subtitle" data-t="celebrate"></p>
+<p class="date" data-t="date"></p>
+<p class="place" data-t="place"></p>
+<div id="count" role="timer"></div>
+<a class="button" href="#wedding" data-t="discover"></a>
+</header>
+<a class="rsvp-shortcut" href="#rsvp" aria-controls="rsvp">
+  <svg width="19" height="16" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <rect x="1" y="1.5" width="20" height="15" rx="2"/><path d="m2 3 9 7 9-7"/>
+  </svg>
+  <span data-t="replyNav">RSVP</span>
+</a>
+<section id="venue">
+<div class="eyebrow" data-t="venueLabel"></div><h2>Café Ponyvaregény</h2>1117 Budapest, Kopaszi gát 12.
+<div class="pair"><img src="bay.webp" alt="Kopaszi-gát"><img src="cafe.webp" alt="Café Ponyvaregény"></div>
+<a class="button" href="https://maps.app.goo.gl/MusunqWbyuGGQtab7" data-t="directions"></a>
+<div class="grid"><article><h3 data-t="bus"></h3><span data-t="busInfo"></span></article><article><h3 data-t="tram"></h3><span data-t="tramInfo"></span></article><article><h3 data-t="park"></h3><span data-t="parkInfo"></span></article></div>
+<div class="route"><span data-t="entrance"></span><em>700 m</em><span data-t="onFoot"></span><em>10–15 min</em><span>Café Ponyvaregény</span></div>
+<iframe loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d10789.810291071431!2d19.04733832035625!3d47.46160955195656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4741dd0bdc31111b%3A0x3122d2afabf74410!2zQ2Fmw6kgUG9ueXZhcmVnw6lueQ!5e0!3m2!1shu!2shu!4v1781270234432!5m2!1shu!2shu" title="Café Ponyvaregény · Budapest" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<p class="muted" data-t="check"></p>
+<div class="resources"><a href="https://go.bkk.hu/">BudapestGO</a><a href="https://budapart.hu/en/parking" data-t="fees"></a><a href="https://cafeponyvaregeny.hu/">Café Ponyvaregény</a></div>
+</section><main>
+<details id="wedding" name="main-sections"><summary data-t="wedding"></summary>
+<div class="celebration"><p class="story" data-t="story"></p>
+<p data-t="intro"></p>
+<div class="photos portraits">
+  <button type="button"><img loading="lazy" src="../moment3.webp" width="1080" height="1440" data-alt="bench" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="../moment0.webp" width="1440" height="955" data-alt="kiss" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="../moment4.webp" width="1080" height="1440" data-alt="lane" alt="Kata &amp; Robin"></button>
+</div>
+<div class="grid">
+<article><h3 data-t="when"></h3><span data-t="date"></span></article>
+<article><h3 data-t="where"></h3>Café Ponyvaregény<br>1117 Budapest, Kopaszi gát 12.<br><a href="https://maps.app.goo.gl/MusunqWbyuGGQtab7" data-t="map"></a></article>
+<article><h3 data-t="programme"></h3><span data-t="time"></span></article>
+</div>
+
+<div class="photos">
+  <button type="button"><img loading="lazy" src="../moment1.webp" width="1440" height="1152" data-alt="hall" alt="Kata &amp; Robin"></button>
+  <button type="button"><img loading="lazy" src="../moment2.webp" width="1440" height="1151" data-alt="sign" alt="Kata &amp; Robin"></button>
+</div>
+</div>
+</details>
+<details id="rsvp" name="main-sections"><summary data-t="replyHeading">RSVP</summary>
+<div id="reply"></div>
+</details>
+<details id="travel" name="main-sections"><summary data-t="travel"></summary>
+<details id="flight" name="guide-topics"><summary data-t="flight"></summary>
+<p data-t="flightText"></p><a href="https://www.bud.hu/en">Budapest Airport</a> · <a href="https://www.mavcsoport.hu/en">MÁV</a>
+</details>
+<details id="airport" name="guide-topics"><summary data-t="airport"></summary>
+<p data-t="airportText"></p><a href="https://bkk.hu/en/travel-information/airport-express/">100E Airport Express</a>
+</details>
+<details id="transport" name="guide-topics"><summary data-t="transport"></summary>
+<p data-t="transportText"></p><a href="https://bkk.hu/en/">BKK · BudapestGO</a>
+</details>
+<details id="stay" name="guide-topics"><summary data-t="stay"></summary>
+<p data-t="stayText"></p>
+</details>
+<details id="tips" name="guide-topics"><summary data-t="tips"></summary>
+<p data-t="tipsText"></p>
+</details>
+<p class="eyebrow" id="explore" data-t="explore"></p>
+<details id="facts" name="guide-topics"><summary data-t="facts"></summary>
+<p data-t="factsText"></p>
+</details>
+<details id="landmarks" name="guide-topics"><summary data-t="walk"></summary>
+<div class="photos sights" style="--columns:3">
+<figure><button type="button"><img loading="lazy" src="../hu7.webp" data-alt="parliament" alt="parliament"></button>
+<figcaption><strong data-t="parliament">parliament</strong></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="../hu3.webp" data-alt="castle" alt="castle"></button>
+<figcaption><strong data-t="castle">castle</strong></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="../hu4.webp" data-alt="bastion" alt="bastion"></button>
+<figcaption><strong data-t="bastion">bastion</strong></figcaption></figure></div><p data-t="walkText"></p>
+<div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Orsz%C3%A1gh%C3%A1z%20Budapest%2C%20Hungary" data-t="parliament"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Sz%C3%A9chenyi%20L%C3%A1nch%C3%ADd%20Budapest%2C%20Hungary" data-t="bridge"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Budav%C3%A1ri%20Palota%20Budapest%2C%20Hungary" data-t="castle"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Hal%C3%A1szb%C3%A1stya%20Budapest%2C%20Hungary" data-t="bastion"></a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Citadella%20Budapest%2C%20Hungary" data-t="citadel"></a></div>
+</details>
+<details id="food" name="guide-topics"><summary data-t="food"></summary>
+<div class="photos sights" style="--columns:3">
+<figure><button type="button"><img loading="lazy" src="../hu0.webp"  alt="Gulyás"></button>
+<figcaption><strong >Gulyás</strong></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="../hu6.webp"  alt="Lángos"></button>
+<figcaption><strong >Lángos</strong></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="../hu8.webp"  alt="Fröccs"></button>
+<figcaption><strong >Fröccs</strong></figcaption></figure></div><div class="tastes">
+<div><h4 data-t="eat"></h4><p data-t="eatText"></p></div>
+<div><h4 data-t="drink"></h4><p data-t="drinkText"></p></div>
+<div><h4>Pálinka</h4><p data-t="palinka"></p></div>
+<div><h4>Unicum</h4><p data-t="unicum"></p></div>
+</div>
+
+</details>
+<details id="wines" name="guide-topics">
+<summary data-t="wines"></summary>
+<div class="tastes">
+<div><h4>Tokaji Furmint</h4><p data-t="furmint"></p></div>
+<div><h4>Egri Bikavér</h4><p data-t="bikaver"></p></div>
+<div><h4>Balatoni Olaszrizling</h4><p data-t="olasz"></p></div>
+<div><h4>Tokaji Aszú</h4><p data-t="aszu"></p></div>
+</div>
+<a href="https://visithungary.com/en/things-to-do-en/cultural-programs-and-dining/10-iconic-hungarian-wines.html" data-t="wineLink"></a>
+</details>
+<details id="history" name="guide-topics"><summary data-t="history"></summary>
+
+<div><span>1000</span><p data-t="early"></p></div>
+<div><span>1541</span><p data-t="baths"></p></div>
+<div><span>1867</span><p data-t="empire"></p></div>
+<div><span>1956–1989</span><p data-t="modern"></p></div>
+
+</details>
+<details id="balaton" name="guide-topics"><summary data-t="lake"></summary>
+<div class="photos sights" style="--columns:2">
+<figure><button type="button"><img loading="lazy" src="../hu1.webp"  alt="Balaton"></button>
+<figcaption><strong >Balaton</strong></figcaption></figure>
+<figure><button type="button"><img loading="lazy" src="../hu2.webp"  alt="Tihany"></button>
+<figcaption><strong >Tihany</strong></figcaption></figure></div><p data-t="lakeText"></p>
+<div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tagore%20s%C3%A9t%C3%A1ny%20Balatonf%C3%BCred%2C%20Hungary" >Balatonfüred · Tagore</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Tihanyi%20Benc%C3%A9s%20Ap%C3%A1ts%C3%A1g%2C%20Hungary" >Tihany · Apátság</a>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Bels%C5%91-t%C3%B3%20Tihany%2C%20Hungary" >Tihany · Belső-tó</a></div><a href="https://visithungary.com/en/magazine/10-bucket-list-places-you-cant-miss-lake-balaton-and-its-surroundings.html" data-t="lakeGuide"></a>
+</details>
+
+</details>
+</main>
+<footer><div class="subtitle" data-t="bye"></div><span data-t="love"></span><br><span class="brand">Kata &amp; Robin</span>
+<p><a class="muted" href="credits.html" data-t="credits">Photo credits</a></p></footer>
+<dialog id="viewer" aria-label="Kata &amp; Robin">
+  <img alt="" draggable="false">
+  <output aria-live="polite"></output>
+  <button id="close" autofocus>×</button>
+  <button id="prev">‹</button>
+  <button id="next">›</button>
+</dialog>
+<script>
+// Add the published Google Forms respondent URL after including attendance and dietary questions.
+const formUrl = "";
+// English, French, Hungarian
+const copy = {
+venueLabel: ["The venue","Le lieu","Helyszín"],
+directions: ["Get directions","Voir l’itinéraire","Útvonaltervezés"],
+bus: ["Bus · 107 / 154","Bus · 107 / 154","Busz · 107 / 154"],
+tram: ["Tram · 1","Tram · 1","Villamos · 1"],
+park: ["Parking","Stationnement","Parkolás"],
+busInfo: ["Get off at Infopark. The café is about 300 m from the bus stop.","Descendez à Infopark. Le café se trouve à environ 300 m de l’arrêt de bus.","Az Infopark megállótól körülbelül 300 méterre van a kávézó."],
+tramInfo: ["Get off at Infopark and walk about 400 m to the café.","Descendez à Infopark et marchez environ 400 m jusqu’au café.","Az Infopark megállótól körülbelül 400 métert kell sétálni."],
+parkInfo: ["Use the paid Kopaszi-gát car park near the Buda end of Rákóczi Bridge.","Utilisez le parking payant de Kopaszi-gát, côté Buda du pont Rákóczi.","A Kopaszi-gát fizetős parkolóját a Rákóczi híd budai hídfőjénél találjátok."],
+entrance: ["Kopaszi-gát car park","Parking de Kopaszi-gát","Kopaszi-gáti parkoló"],
+onFoot: ["Walk into the park","À pied dans le parc","Séta a parkban"],
+check: ["Check routes and fees before you travel.","Vérifiez les lignes et les tarifs avant votre départ.","Indulás előtt ellenőrizzétek a járatokat és a díjakat."],
+fees: ["Parking rates","Tarifs du parking","Parkolási díjak"],
+  compare:["← All designs","← Les versions","← Változatok"],
+  replyNav: ["RSVP", "Votre réponse", "RSVP"],
+  replyHeading: ["RSVP", "Confirmer votre présence", "RSVP"],
+  wines: ["Hungarian wines","Les vins hongrois","Magyar borok"],
+  furmint: ["Tokaj is famous for sweet wines, but look for the word “száraz” on a bottle of Furmint. It means dry. Try this lively white with grilled fish.","Tokaj est célèbre pour ses vins doux, mais cherchez la mention « száraz » sur une bouteille de Furmint. Elle signifie « sec ». Ce blanc vif accompagne à merveille un poisson grillé.","Tokaj az édes borairól híres, de érdemes egy száraz furmintot is megkóstolni. Élénk savai különösen jól illenek a grillezett halakhoz."],
+  bikaver: ["The name means “Bull’s Blood of Eger”. This red blend from the hills around Eger pairs beautifully with a slow-cooked beef stew called marhapörkölt.","Son nom signifie « sang de taureau d’Eger ». Ce rouge d’assemblage issu des collines d’Eger se marie bien avec un marhapörkölt, un bœuf longuement mijoté au paprika.","Az Eger környéki dombokról származó vörös házasítás remekül illik egy tányér lassan főtt marhapörkölthöz."],
+  olasz: ["On the shores of Lake Balaton, order a glass of this dry white. Look for its delicate almond finish, or try it with soda water as a fröccs.","Au bord du lac Balaton, commandez un verre de ce blanc sec. Cherchez sa délicate note d’amande en fin de bouche ou dégustez-le en fröccs, avec de l’eau gazeuse.","A Balaton partján kóstoljatok meg egy pohár száraz olaszrizlinget. Figyeljétek meg a korty végén a finom mandulás ízt, vagy kérjétek fröccsként, szódával."],
+  aszu: ["For dessert, try a small glass of this golden sweet wine from Tokaj. The grapes are picked berry by berry, and the wine often tastes of honey and dried apricots.","Au dessert, goûtez à ce vin liquoreux doré de Tokaj. Les grains sont cueillis un à un et le vin évoque souvent le miel et l’abricot sec.","Desszert mellé kóstoljatok egy pohár aranyszínű tokaji aszút. Az aszúszemeket egyenként szedik, a borban gyakran mézes, aszalt sárgabarackos ízeket érezhettek."],
+  wineLink: ["More Hungarian wines to discover","Découvrir d’autres vins hongrois","További magyar borok"],
+  palinka: ["Pálinka is a traditional Hungarian fruit brandy. Look for kajszi (apricot), szilva (plum) or körte (pear) on the label.","La pálinka est une eau-de-vie de fruits hongroise. Sur l’étiquette, repérez les mots kajszi (abricot), szilva (prune) ou körte (poire).","A pálinka hagyományos magyar gyümölcspárlat. A kajszibarack, a szilva és a körte is egészen más illatot és ízt ad neki."],
+  unicum: ["Look for the round bottle with a red cross. Inside is a bittersweet herbal liqueur made by the Zwack family, often served after dinner.","Repérez la bouteille ronde ornée d’une croix rouge. Elle renferme une liqueur de plantes douce-amère élaborée par la famille Zwack, souvent servie en digestif.","A vörös kereszttel díszített gömbölyű üvegben a Zwack család kesernyés gyógynövénylikőrje rejtőzik. Gyakran étkezés után kínálják."],
+  pending: ["Google Form · Coming soon","Formulaire Google · Bientôt disponible","Google Űrlap · Hamarosan"],
+  credits: ["Photo credits","Crédits photos","Fotók forrásai"],
+  food: ["Food & drinks","Cuisine et boissons","Ételek és italok"],
+  eat: ["What to eat","À déguster","Ételek"],
+  drink: ["What to drink","À boire","Italok"],
+  eatText: ["For lunch, try gulyás, a hearty soup with beef, vegetables and paprika. At a market, look for lángos, hot fried dough topped with garlic, sour cream and grated cheese.","À midi, goûtez au gulyás, une soupe généreuse au bœuf, aux légumes et au paprika. Au marché, cherchez le lángos, une pâte frite garnie d’ail, de crème aigre et de fromage râpé.","Ebédre jól fog esni egy tányér marhahúsos, zöldséges gulyásleves. A piacon kóstoljátok meg a fokhagymás, sajtos-tejfölös lángost."],
+  drinkText: ["Try a fröccs, wine topped up with soda water. For something alcohol-free, ask for bodzaszörp, a refreshing elderflower cordial served with still or sparkling water.","Goûtez au fröccs, un mélange de vin et d’eau gazeuse. Pour une boisson sans alcool, demandez un bodzaszörp, un sirop de fleurs de sureau allongé d’eau plate ou pétillante.","Kóstoljatok meg egy hideg fröccsöt, azaz szódával hígított bort. Ha inkább alkoholmentes frissítőt innátok, kérjetek egy pohár bodzaszörpöt vízzel vagy szódával."],
+  history: ["A short history of Hungary","Petite histoire de la Hongrie","Magyarország rövid története"],
+  early: ["Around the year 1000, Stephen I became Hungary’s first king and established a Christian kingdom. Today, the basilica in central Pest bears his name.","Vers l’an 1000, Étienne Ier devint le premier roi de Hongrie et fonda un royaume chrétien. La basilique au cœur de Pest porte aujourd’hui son nom.","Az ezredforduló táján I. István lett Magyarország első királya, és megalapította a keresztény magyar királyságot. A pesti Szent István-bazilika ma is az ő nevét viseli."],
+  baths: ["In the 16th century, Buda came under Ottoman rule. You can still bathe beneath the dome of the Rudas Baths, a reminder of that era on the banks of the Danube.","Au XVIᵉ siècle, Buda passa sous domination ottomane. Au bord du Danube, on peut encore se baigner sous la coupole des bains Rudas, témoin de cette époque.","A 16. században Buda oszmán uralom alá került. A Duna partján ma is megmártózhattok a Rudas fürdő török kori kupolája alatt."],
+  empire: ["The 1867 Compromise created the dual monarchy of Austria-Hungary. Six years later, Buda, Óbuda and Pest united to form Budapest.","Le compromis de 1867 donna naissance à la double monarchie austro-hongroise. Six ans plus tard, Buda, Óbuda et Pest s’unirent pour former Budapest.","Az 1867-es kiegyezéssel létrejött az Osztrák–Magyar Monarchia. Hat évvel később Buda, Óbuda és Pest egyesítésével megszületett Budapest."],
+  modern: ["On 23 October 1956, Hungarians rose up against Soviet domination. Soviet troops crushed the revolution. On the same day 33 years later, Hungary proclaimed a republic as it returned to multiparty democracy.","Le 23 octobre 1956, les Hongrois se soulevèrent contre la domination soviétique. Les troupes soviétiques écrasèrent la révolution. Trente-trois ans jour pour jour après le soulèvement, la Hongrie proclama la République et renoua avec le multipartisme.","1956. október 23-án forradalom tört ki a szovjet uralom ellen. A forradalmat a szovjet hadsereg leverte. Harminchárom évvel később, 1989. október 23-án, a többpárti demokráciához való visszatérés idején kikiáltották a Magyar Köztársaságot."],
+  close: ["Close","Fermer","Bezárás"],
+  prev: ["Previous photo","Photo précédente","Előző kép"],
+  next: ["Next photo","Photo suivante","Következő kép"],
+
+  menu: ["Menu","Menu","Menü"],
+  explore: ["Explore Hungary","Découvrir la Hongrie","Fedezzük fel Magyarországot"],
+  story: ["From the South of France to the heart of Hungary, our story continues…","Du sud de la France au cœur de la Hongrie, notre histoire continue…","Dél-Franciaországtól Magyarország szívéig folytatódik a történetünk…"],
+  intro: ["After our intimate civil ceremony in France, we’d love to bring our families and friends together in Budapest to celebrate our marriage. What we’re looking forward to most is seeing all of you in one place.","Après notre mariage civil en petit comité en France, nous aimerions réunir nos familles et nos amis à Budapest pour fêter notre mariage. Quel bonheur de vous retrouver tous au même endroit !","A szűk körű franciaországi polgári esküvőnk után szeretnénk Budapesten együtt ünnepelni a családunkkal és a barátainkkal. Azt várjuk a legjobban, hogy végre mindannyian együtt legyünk!"],
+  bye: ["We can’t wait to make new memories with you in Budapest!","Nous avons hâte de partager de nouveaux souvenirs avec vous à Budapest !","Alig várjuk, hogy újabb közös emlékeket szerezzünk Budapesten!"],
+  love: ["With love,","Avec toute notre affection,","Szeretettel,"],
+  facts: ["Did you know?","Le saviez-vous ?","Tudtátok?"],
+  factsText: ["The Danube separates the hills of Buda from the flatter streets of Pest. The Hungarian name for Hungary is Magyarország, and the river is called the Duna.","Le Danube sépare les collines de Buda des rues plus planes de Pest. En hongrois, la Hongrie se dit « Magyarország » et le Danube « Duna ».","A Duna egyik oldalán a budai dombok emelkednek, a másikon a pesti síkság terül el. A folyó neve németül Donau, szlovákul Dunaj."],
+  walk: ["Budapest on foot","Budapest à pied","Budapesti séták"],
+  walkText: ["Start on the Pest riverbank by Parliament. Cross the Chain Bridge and head uphill to Buda Castle, then walk north to Fisherman’s Bastion for a view back across the river. Save Gellért Hill and the Citadel for a separate walk.","Partez du Parlement, côté Pest. Traversez le pont des Chaînes et montez au château de Buda. Continuez vers le nord jusqu’au Bastion des pêcheurs pour admirer la rive opposée. Gardez le mont Gellért et la Citadelle pour une autre promenade.","Induljatok a pesti rakpartról a Parlament mellől. A Lánchídon átkelve sétáljatok fel a Budavári Palotához, majd tovább a Halászbástyáig, ahonnan visszanézhettek Pestre. A Gellért-hegyet és a Citadellát érdemes külön sétára hagyni."],
+  parliament: ["Parliament","Parlement","Országház"],
+  bridge: ["Chain Bridge","Pont des Chaînes","Lánchíd"],
+  castle: ["Buda Castle","Château de Buda","Budavári Palota"],
+  bastion: ["Fisherman’s Bastion","Bastion des pêcheurs","Halászbástya"],
+  citadel: ["Citadel","Citadelle","Citadella"],
+  lake: ["A day at Lake Balaton","Une journée au lac Balaton","Egy nap a Balatonnál"],
+  lakeText: ["If you have an extra day, head to the north shore of Lake Balaton. Start under the trees on the Tagore Promenade in Balatonfüred. Continue to the Tihany peninsula for lake views by the abbey, then take a quieter walk by the Inner Lake.","Si vous avez une journée de plus, partez sur la rive nord du lac Balaton. Flânez sous les arbres de la promenade Tagore à Balatonfüred. Sur la presqu’île de Tihany, admirez le lac depuis l’abbaye, puis baladez-vous au calme au bord du lac intérieur.","Ha van még egy napotok, irány a Balaton északi partja! Kezdjétek a sétát Balatonfüreden, a Tagore sétány fái alatt. Tihanyban az apátság mellől gyönyörködjetek a balatoni panorámában, majd sétáljatok le a Belső-tóhoz."],
+  lakeGuide: ["More around Balaton","Autour du Balaton","További balatoni ötletek"],
+  bench: ["Kata and Robin holding hands on a bench","Kata et Robin main dans la main sur un banc","Kata és Robin kézen fogva egy padon"],
+  kiss: ["Robin kisses Kata’s forehead","Robin embrasse Kata sur le front","Robin homlokon csókolja Katát"],
+  lane: ["Kata and Robin in a sunlit lane","Kata et Robin dans une ruelle ensoleillée","Kata és Robin egy napsütötte kis utcában"],
+  hall: ["Walking arm in arm through the hall","Bras dessus, bras dessous dans la salle","Karöltve a díszteremben"],
+  sign: ["Kata smiles as Robin signs the register","Kata sourit pendant que Robin signe le registre","Kata mosolyog, miközben Robin aláírja az anyakönyvet"],
+  wedding: ["The wedding","Le mariage","Az esküvő"],
+  travel: ["Travel guide","Guide de voyage","Útikalauz"],
+  save: ["Save the date","Réservez la date","Írjátok be a naptárba"],
+  celebrate: ["Wedding Celebration","Célébration de notre mariage","Esküvőnk"],
+  date: ["Saturday, 18 September 2027","Samedi 18 septembre 2027","2027. szeptember 18., szombat"],
+  place: ["Budapest, Hungary","Budapest, Hongrie","Budapest, Magyarország"],
+  discover: ["Discover the celebration","Découvrir la journée","Az ünnep részletei"],
+  when: ["When","Date","Időpont"],
+  where: ["Where","Lieu","Helyszín"],
+  map: ["View on Google Maps","Voir sur Google Maps","Megnyitás a térképen"],
+  programme: ["Programme","Programme","Program"],
+  time: ["Start time and schedule to follow.","L’heure de début et le programme seront précisés bientôt.","A kezdési időpontot és a programot hamarosan megosztjuk."],
+  respond: ["Reply via Google Forms","Répondre via Google Forms","Válasz a Google Űrlapon"],
+  flight: ["Flights & trains","Avion et train","Repülővel és vonattal"],
+  flightText: ["Search for flights to Budapest Ferenc Liszt International Airport (BUD). Coming by train? Check which Budapest station your train arrives at before booking accommodation.","Cherchez un vol pour l’aéroport international Ferenc Liszt de Budapest (BUD). En train, vérifiez votre gare d’arrivée à Budapest avant de réserver votre hébergement.","Repülővel a Budapest Liszt Ferenc Nemzetközi Repülőtérre (BUD) érkeztek. Ha vonattal jöttök, szállásfoglalás előtt nézzétek meg, melyik pályaudvarra fut be a vonat."],
+  airport: ["From the airport","Depuis l’aéroport","A repülőtérről"],
+  airportText: ["Take the 100E Airport Express to Kálvin tér or Deák Ferenc tér in the centre. Check the airport ticket rules before boarding.","Prenez le bus 100E Airport Express jusqu’à Kálvin tér ou Deák Ferenc tér, en centre-ville. Vérifiez le titre de transport requis avant de monter.","A 100E reptéri járattal a Kálvin térig vagy a Deák Ferenc térig utazhattok. Felszállás előtt ellenőrizzétek, milyen jegyre van szükség."],
+  transport: ["Getting around","Se déplacer","Közlekedés"],
+  transportText: ["Use BudapestGO to plan metro, tram and bus journeys and buy tickets. Save your accommodation address for the ride home.","Avec BudapestGO, préparez vos trajets en métro, tram et bus et achetez vos billets. Enregistrez l’adresse de votre hébergement pour le retour.","A BudapestGO alkalmazással metróra, villamosra és buszra is tervezhettek útvonalat és vásárolhattok jegyet. Mentsétek el a szállás címét a visszaútra."],
+  stay: ["Where to stay","Où dormir","Szállás"],
+  stayText: ["For a first visit, look near Deák Ferenc tér in District V for easy sightseeing and airport access. For cafés and restaurants, try Districts VI and VII. Hotel suggestions will follow.","Pour une première visite, cherchez près de Deák Ferenc tér, dans le 5ᵉ arrondissement, pratique pour les visites et l’aéroport. Pour les cafés et restaurants, pensez aux 6ᵉ et 7ᵉ. Nos suggestions d’hôtels suivront.","Városnézéshez és a reptéri buszhoz az V. kerületet, a Deák Ferenc tér környékét ajánljuk. Ha kávézók és éttermek közelében laknátok, nézzetek körül a VI. és VII. kerületben. Szállodákat később ajánlunk."],
+  tips: ["Practical tips","Conseils pratiques","Hasznos tudnivalók"],
+  tipsText: ["Hungary uses the forint (HUF). Cards are widely accepted. A little Hungarian goes a long way – “köszönöm” means “thank you”. Pack a light jacket for September evenings.","La monnaie est le forint hongrois (HUF). La carte est largement acceptée. En hongrois, « köszönöm » veut dire « merci ». Prévoyez une veste légère pour les soirées de septembre.","A helyi pénznem a forint (HUF). A legtöbb helyen kártyával is fizethettek. A szeptemberi estékre hozzatok egy könnyű kabátot."],
+  units: [["Days","Hours","Minutes","Seconds"],["Jours","Heures","Minutes","Secondes"],["Nap","Óra","Perc","Másodperc"]],
+  today: ["Today’s the day!","C’est le grand jour !","Ma van a nagy nap!"],
+  after: ["Thank you for celebrating with us!","Merci d’avoir fêté ce jour avec nous !","Köszönjük, hogy velünk ünnepeltetek!"]
+};
+const languages = ["en","fr","hu"];
+let language;
+const t = key => copy[key][languages.indexOf(language)];
+const timer = document.querySelector("#count");
+const midnight = Date.parse("2027-09-18T00:00:00+02:00");
+function tick() {
+  const ms = midnight - Date.now();
+  if (ms <= 0) {
+    timer.textContent = t(ms > -86400000 ? "today" : "after");
+    return;
+  }
+  const seconds = Math.ceil(ms / 1000);
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60, seconds % 60];
+  timer.querySelectorAll("b").forEach((el,i) => {
+    el.textContent = String(values[i]).padStart(2,"0");
+  });
+}
+function translate(lang) {
+  language = languages.includes(lang) ? lang : "en";
+  document.documentElement.lang = language;
+  document.querySelectorAll("[data-alt]").forEach(img => img.alt = t(img.dataset.alt));
+  document.querySelectorAll("dialog button").forEach(el => el.setAttribute("aria-label",t(el.id)));
+  document.title = "Kata & Robin | " + t("date");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll(".languages button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
+  const reply = document.createElement(formUrl ? "a" : "button");
+  reply.className = "button";
+  if (!formUrl) reply.disabled = true;
+  if (formUrl) reply.href = formUrl;
+  reply.textContent = t(formUrl ? "respond" : "pending");
+  document.querySelector("#reply").replaceChildren(reply);
+  timer.innerHTML = t("units").map(unit => "<span><b></b>" + unit + "</span>").join("");
+  tick();
+}
+document.querySelectorAll(".languages button").forEach(button => button.onclick = () => {
+  translate(button.lang);
+  try { localStorage.setItem("weddingLang", language); } catch {}
+});
+let preferred;
+try { preferred = localStorage.getItem("weddingLang"); } catch {}
+translate(preferred);
+setInterval(tick, 1000);
+
+const toggle = document.querySelector("#toggle");
+const links = document.querySelector("#links");
+function setMenu(open) {
+  toggle.setAttribute("aria-expanded", String(open));
+}
+toggle.onclick = () => setMenu(toggle.getAttribute("aria-expanded") !== "true");
+document.addEventListener("click", event => {
+  if (!toggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener("focusin", event => {
+  if (!links.contains(event.target) && event.target !== toggle) setMenu(false);
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+// Preserve direct links to topics inside the folded guide.
+// Older browsers may not implement exclusive details groups.
+const groups = [...document.querySelectorAll("details[name]")];
+for (const panel of groups) {
+  panel.addEventListener("toggle", () => {
+    if (!panel.open) return;
+    for (const other of groups) {
+      if (other !== panel && other.getAttribute("name") === panel.getAttribute("name")) other.open = false;
+    }
+  });
+  panel.querySelector("summary").addEventListener("click", () => {
+    if (!panel.open) requestAnimationFrame(() => panel.scrollIntoView({block:"start"}));
+  });
+}
+function reveal(hash) {
+  const target = document.getElementById(hash.slice(1));
+  if (!target || !target.closest("main,#venue")) return;
+  for (let node = target; node; node = node.parentElement) {
+    if (node.tagName === "DETAILS") node.open = true;
+  }
+  requestAnimationFrame(() => target.scrollIntoView({block:"start"}));
+}
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || link.hash.length < 2) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,"",link.hash);
+    reveal(link.hash);
+  });
+});
+window.addEventListener("hashchange", () => reveal(location.hash));
+if (location.hash) reveal(location.hash);
+const viewer = document.querySelector("#viewer");
+const fullPhoto = viewer.querySelector("img");
+const allPhotos = [...document.querySelectorAll(".photos img")];
+let photos = [];
+let current = 0;
+function showPhoto(index) {
+  current = (index + photos.length) % photos.length;
+  fullPhoto.src = photos[current].src;
+  fullPhoto.alt = photos[current].alt;
+  viewer.querySelector("output").value = (current + 1) + " / " + photos.length;
+}
+allPhotos.forEach(photo => {
+  photo.parentElement.setAttribute("aria-haspopup","dialog");
+  photo.parentElement.onclick = () => {
+    photos = allPhotos.filter(img => Boolean(img.closest(".sights")) === Boolean(photo.closest(".sights")));
+    showPhoto(photos.indexOf(photo));
+    viewer.showModal();
+  };
+});
+viewer.querySelector("#close").onclick = () => viewer.close();
+viewer.querySelector("#prev").onclick = () => showPhoto(current - 1);
+viewer.querySelector("#next").onclick = () => showPhoto(current + 1);
+viewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") showPhoto(current - 1);
+  if (event.key === "ArrowRight") showPhoto(current + 1);
+});
+let start;
+fullPhoto.addEventListener("touchstart", event => {
+  start = event.touches.length === 1 ? event.touches[0] : null;
+}, {passive:true});
+fullPhoto.addEventListener("touchcancel", () => start = null);
+fullPhoto.addEventListener("touchend", event => {
+  if (!start) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  start = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5 && window.visualViewport?.scale <= 1.01)
+    showPhoto(current + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
+</script>
+</body>
+</html>

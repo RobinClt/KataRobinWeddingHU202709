@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Kata and Robin//Wedding//EN
+BEGIN:VEVENT
+UID:20270918-kata-robin@robinclt.github.io
+DTSTAMP:20261230T120000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
+SUMMARY:Kata & Robin – Wedding celebration
+LOCATION:Café Ponyvaregény\, Kopaszi gát 12\, Budapest\, Hungary
+DESCRIPTION:Save the date. Exact time to follow.
+URL:https://robinclt.github.io/KataRobinWeddingHU202709/
+END:VEVENT
+END:VCALENDAR
