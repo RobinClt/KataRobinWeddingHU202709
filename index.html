@@ -282,25 +282,6 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 .openingNow .note{z-index:0}
 .sides,.pocket{z-index:1}
 #venue .walk-note{color:var(--olive);font:italic 1.12rem/1.5 Georgia,serif;margin:20px auto 28px}
-/* The outline uses seven columns, with the point centred below the two lobes. */
-.photo-heart{
-  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
-  width:min(100%,560px);margin:38px auto 0;gap:clamp(3px,.5vw,7px)
-}
-.photo-heart button{
-  display:block;padding:0;aspect-ratio:1;overflow:hidden;border-radius:3px;
-  cursor:zoom-in;background:#ebdfce;box-shadow:0 1px 3px #50251a26
-}
-.photo-heart img{
-  display:block;width:100%;height:100%;object-fit:cover;
-  transform-origin:var(--origin);transform:scale(var(--zoom))
-}
-.photo-heart button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .photo-heart button{transition:transform .22s}
-  .photo-heart button:hover{transform:translateY(-3px) scale(1.05);z-index:1}
-}
-@media(max-width:500px){footer{padding-inline:10px}}
 </style>
 
 <link rel="icon" href="kr.svg">
@@ -474,9 +455,7 @@ main>details>summary:after{color:white;border:1px solid #fff9;border-radius:50%;
 </details>
 </main>
 <footer><div class="subtitle" data-t="bye"></div><span data-t="love"></span><br><span class="brand">Kata &amp; Robin</span>
-<p><a class="muted" href="credits.html" data-t="credits">Photo credits</a></p><button class="replay" data-t="replay"></button>
-<div class="photo-heart"></div>
-</footer>
+<p><a class="muted" href="credits.html" data-t="credits">Photo credits</a></p><button class="replay" data-t="replay"></button></footer>
 <dialog id="viewer" aria-label="Kata &amp; Robin">
   <img alt="" draggable="false">
   <output aria-live="polite"></output>
@@ -685,38 +664,13 @@ function showPhoto(index) {
   fullPhoto.alt = photos[current].alt;
   viewer.querySelector("output").value = (current + 1) + " / " + photos.length;
 }
-// Each crop opens its original in the existing five-photo gallery.
-const heart = document.querySelector(".photo-heart");
-const tiles = [
-  // row, column, photo, scale, horizontal and vertical focal points
-  [1,2,"bench",1,50,50], [1,3,"hall",2.4,53,43],
-  [1,5,"sign",1,50,50], [1,6,"lane",1.4,48,20],
-  [2,1,"sign",2.6,73,86], [2,4,"kiss",1.5,55,33], [2,7,"hall",1,50,50],
-  [3,1,"lane",1,50,50], [3,7,"bench",2.2,45,17],
-  [4,2,"kiss",1,50,50], [4,6,"sign",1.55,42,12],
-  [5,3,"bench",3.3,36,37], [5,5,"hall",1.6,52,48],
-  [6,4,"kiss",2.35,54,30]
-];
-for (const [row,col,key,zoom,x,y] of tiles) {
-  const original = allPhotos.find(img => img.dataset.alt === key);
-  const tile = document.createElement("button");
-  tile.type = "button";
-  tile.setAttribute("aria-haspopup","dialog");
-  tile.style.gridArea = row + " / " + col;
-  tile.style.setProperty("--zoom",zoom);
-  tile.style.setProperty("--origin",x + "% " + y + "%");
-  tile.append(original.cloneNode());
-  tile.onclick = () => openPhoto(original);
-  heart.append(tile);
-}
-function openPhoto(photo) {
-  photos = allPhotos.filter(img => Boolean(img.closest(".sights")) === Boolean(photo.closest(".sights")));
-  showPhoto(photos.indexOf(photo));
-  viewer.showModal();
-}
 allPhotos.forEach(photo => {
   photo.parentElement.setAttribute("aria-haspopup","dialog");
-  photo.parentElement.onclick = () => openPhoto(photo);
+  photo.parentElement.onclick = () => {
+    photos = allPhotos.filter(img => Boolean(img.closest(".sights")) === Boolean(photo.closest(".sights")));
+    showPhoto(photos.indexOf(photo));
+    viewer.showModal();
+  };
 });
 viewer.querySelector("#close").onclick = () => viewer.close();
 viewer.querySelector("#prev").onclick = () => showPhoto(current - 1);
