@@ -182,7 +182,7 @@ button[lang]::before{
 <nav>
 <a class="brand" href="#">K &amp; R</a>
 <button id="toggle" aria-expanded="false" aria-controls="links"><span data-t="menu"></span><i></i></button>
-<div id="links"><a href="#wedding" data-t="wedding"></a><a href="#rsvp">RSVP</a><a href="#travel" data-t="travel"></a></div>
+<div id="links"><a href="#wedding" data-t="wedding"></a><a href="#rsvp" data-t="replyNav">RSVP</a><a href="#travel" data-t="travel"></a></div>
 <span class="languages"><button lang="en" aria-label="English">EN</button><button lang="fr" aria-label="Français">FR</button><button lang="hu" aria-label="Magyar">HU</button></span>
 </nav>
 <header>
@@ -215,7 +215,7 @@ button[lang]::before{
 </div>
 </div>
 </details>
-<details id="rsvp" name="main-sections"><summary>RSVP</summary>
+<details id="rsvp" name="main-sections"><summary data-t="replyHeading">RSVP</summary>
 <div id="reply"></div>
 </details>
 <details id="travel" name="main-sections"><summary data-t="travel"></summary>
@@ -312,6 +312,8 @@ button[lang]::before{
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+  replyNav: ["RSVP", "Votre réponse", "RSVP"],
+  replyHeading: ["RSVP", "Confirmer votre présence", "RSVP"],
   wines: ["Hungarian wines","Les vins hongrois","Magyar borok"],
   furmint: ["Tokaj is famous for sweet wines, but look for the word “száraz” on a bottle of Furmint. It means dry. Try this lively white with grilled fish.","Tokaj est célèbre pour ses vins doux, mais cherchez la mention « száraz » sur une bouteille de Furmint. Elle signifie « sec ». Ce blanc vif accompagne à merveille un poisson grillé.","Tokaj az édes borairól híres, de érdemes egy száraz furmintot is megkóstolni. Élénk savai különösen jól illenek a grillezett halakhoz."],
   bikaver: ["The name means “Bull’s Blood of Eger”. This red blend from the hills around Eger pairs beautifully with a slow-cooked beef stew called marhapörkölt.","Son nom signifie « sang de taureau d’Eger ». Ce rouge d’assemblage issu des collines d’Eger se marie bien avec un marhapörkölt, un bœuf longuement mijoté au paprika.","Az Eger környéki dombokról származó vörös házasítás remekül illik egy tányér lassan főtt marhapörkölthöz."],
