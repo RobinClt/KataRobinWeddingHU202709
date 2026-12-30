@@ -1,2 +1,206 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kata & Robin | 18 September 2027</title><style>
-:root{--paper:#faf3e9;--ink:#39362b;--rust:#b74d16;--olive:#777d60;--line:#d9cbbb}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,sans-serif}h1,h2,h3,.brand{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(3rem,8vw,6rem);line-height:1.05;margin:20px 0}h2{font-size:2.5rem;line-height:1.2;margin:0 0 24px}h3{font-size:1.5rem;margin:0 0 8px}a{color:var(--rust);text-underline-offset:4px}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1100px;margin:auto;padding:22px 24px;border-bottom:1px solid var(--line)}nav div{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--ink);font-size:.85rem}.brand{font-size:1.5rem;color:var(--rust)}header{position:relative;overflow:hidden;text-align:center;padding:115px 20px 95px;isolation:isolate}header:after{content:'';position:absolute;right:0;top:0;width:min(35%,340px);height:100%;background:url(floral.webp) top right/contain no-repeat;z-index:-1;opacity:.72;mask-image:linear-gradient(to left,black 55%,transparent)}.eyebrow{font-size:.75rem;letter-spacing:.23em;text-transform:uppercase;color:var(--olive)}.subtitle{font:italic 1.65rem Georgia,serif;color:var(--rust)}.date{font:1.35rem Georgia,serif}.button{display:inline-block;background:var(--rust);color:white;text-decoration:none;padding:12px 28px;border-radius:3px;font-size:.9rem}.wrap{max-width:960px;margin:auto;padding:65px 24px;border-top:1px solid var(--line)}.center{text-align:center}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.travel{grid-template-columns:repeat(2,1fr)}.tile{border-top:1px solid var(--line);padding-top:20px}.muted{color:#716b60;font-size:.9rem}footer{text-align:center;padding:50px 20px;border-top:1px solid var(--line);font-family:Georgia,serif}details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer}#count{font-size:.85rem;letter-spacing:.12em;color:var(--olive)}@media(max-width:650px){nav{flex-direction:column;gap:8px}nav div{gap:15px}header{padding:90px 16px 65px}header:after{opacity:.3;width:45%}.grid,.travel{grid-template-columns:1fr;gap:20px}.wrap{padding:42px 22px}}</style></head><body><nav><a class="brand" href="#">K &amp; R</a><div><a href="#wedding">The wedding</a><a href="#rsvp">RSVP</a><a href="#travel">Travel guide</a><a href="#faq">FAQ</a></div></nav><header><div class="eyebrow">Save the date</div><h1>Kata &amp; Robin</h1><p class="subtitle">Wedding Celebration</p><p class="date">Saturday, 18 September 2027</p><p>Budapest, Hungary</p><p id="count"></p><a class="button" href="#wedding">Discover the celebration</a></header><main><section class="wrap center" id="wedding"><div class="eyebrow">Celebrate with us</div><h2>The wedding</h2><p>We look forward to bringing our families and friends together in Hungary.</p><div class="grid"><div><h3>When</h3>Saturday<br>18 September 2027</div><div><h3>Where</h3>Ponyvaregény<br>Budapest, Hungary<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ponyvareg%C3%A9ny+Budapest">Find on Google Maps</a></div><div><h3>Time</h3>To be announced</div></div><p class="muted">The full programme and venue address will follow.</p></section><section class="wrap center" id="rsvp"><div class="eyebrow">Répondez s’il vous plaît</div><h2>Will you join us?</h2><p>We would love to celebrate with you. Please let us know whether you can attend and tell us about any dietary requirements.</p><p class="muted">Registration will open once the official invitation is sent.</p></section><section class="wrap" id="travel"><div class="eyebrow">For our international guests</div><h2>Welcome to Hungary</h2><div class="grid travel"><article class="tile"><h3>Getting here</h3><p>Fly into Budapest Ferenc Liszt International Airport (BUD), or arrive by international train or car.</p><a href="https://www.bud.hu/en">Budapest Airport</a> · <a href="https://www.mavcsoport.hu/en">Hungarian railways</a></article><article class="tile"><h3>Where to stay</h3><p>District V is central for sightseeing; Districts VI and VII offer many hotels and restaurants. Venue-specific recommendations will follow.</p></article><article class="tile"><h3>Getting around</h3><p>Budapest has an extensive metro, tram and bus network. Use BudapestGO to plan journeys and buy tickets. Check airport bus ticket requirements separately.</p><a href="https://bkk.hu/en/">Budapest public transport</a></article><article class="tile"><h3>Discover Budapest</h3><p>Explore Buda Castle, Fisherman's Bastion, Parliament, the Danube and the city's thermal baths. Szentendre is a lovely day trip.</p><a href="https://www.budapestinfo.hu/">Budapest tourism</a></article><article class="tile"><h3>Practical information</h3><p>The local currency is the Hungarian forint (HUF). Cards are widely accepted. Hungarian is the official language; English is common in tourist areas.</p></article><article class="tile"><h3>September in Hungary</h3><p>Early autumn can be pleasantly mild, with cooler evenings. Bring a light jacket and check the forecast before travelling.</p></article></div></section><section class="wrap" id="faq"><h2>Good to know</h2><details><summary>What is the dress code?</summary>Details will follow with the official invitation.</details><details><summary>Can I indicate dietary requirements?</summary>Yes, the RSVP form will include dietary preferences and allergies.</details><details><summary>When should I confirm my attendance?</summary>The RSVP deadline will be announced with the invitation.</details></section></main><footer><div class="subtitle">See you in Budapest!</div><p>Kata &amp; Robin · 18.09.2027</p></footer><script>const days=Math.ceil((new Date('2027-09-18T00:00:00+02:00')-new Date())/86400000);document.getElementById('count').textContent=days>0?days+' DAYS TO GO':'';</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kata &amp; Robin | 18 September 2027</title>
+<style>
+:root{--paper:#faf3e9;--ink:#39362b;--rust:#aa4518;--olive:#58603f;--line:#dbcbb8;--wine:#712f34}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+h1,h2,h3,.brand,.date,footer,summary{font:400 1.6rem/1.2 Georgia,serif}
+a{color:var(--rust);text-underline-offset:4px}
+nav,nav div,.languages{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,44px)}
+nav{justify-content:space-between;padding:18px 6%;border-bottom:1px solid var(--line);font-size:.9rem}
+nav a{text-decoration:none;color:inherit}
+.brand,nav a:hover{color:var(--rust)}
+.languages{gap:4px}
+button{color:inherit;background:none;border:none;padding:9px 6px;font:inherit;font-size:.8rem;cursor:pointer}
+button[aria-pressed=true]{color:var(--rust);box-shadow:inset 0 -1px}
+header{position:relative;isolation:isolate;text-align:center;padding:clamp(90px,9vw,155px) 12px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse,#fffaf3,var(--paper) 76%)}
+header:before,header:after{content:"";position:absolute;right:0;top:0;width:min(42vw,550px);aspect-ratio:1199/1312;max-height:100%;background:url(invitation.png) top right/100% auto no-repeat;z-index:-1;filter:brightness(1.065);mix-blend-mode:multiply;clip-path:polygon(15% 0,17% 11%,30% 14%,42% 14%,37% 17%,45% 21%,43% 32%,59% 34%,59% 48%,69% 54%,78% 53%,85% 72%,97% 78%,100% 78%,100% 0)}
+header:after{inset:auto auto 0 0;transform:rotate(180deg)}
+.eyebrow,#count, .button{font-size:.73rem;text-transform:uppercase;letter-spacing:.18em;color:var(--olive);font-weight:550}
+header .eyebrow:before,header .eyebrow:after{content:"";display:inline-block;width:3em;height:1px;background:#bc825c;vertical-align:middle;margin:0 1.3em}
+h1{font-size:clamp(3rem,8.6vw,8rem);letter-spacing:-.05em;line-height:1.1;margin:24px 0 16px}
+i,.subtitle{color:var(--rust);font-style:italic}
+h1 i{font-size:.78em}
+.subtitle{font:italic clamp(1.4rem,2.4vw,2.1rem) Georgia,serif;margin:0 0 32px}
+.date{font-size:clamp(1.16rem,2vw,1.65rem);margin:0;color:var(--wine)}
+.place{margin:9px 0 0;font:1.15rem Georgia,serif}
+#count{display:flex;justify-content:center;margin:35px auto;font-size:.63rem;letter-spacing:.12em}
+#count span{padding:0 clamp(10px,2vw,32px)}
+#count span+span{border-left:1px solid var(--line)}
+b{display:block;font:2rem Georgia,serif;letter-spacing:0;margin-bottom:5px}
+.button{display:inline-block;background:var(--rust);color:white;text-decoration:none;padding:15px 26px;border-radius:3px}
+.button:hover{background:var(--wine)}
+section,footer{max-width:980px;margin:auto;padding:74px 24px;text-align:center}
+section+section,footer{border-top:1px solid var(--line)}
+h2{font-size:clamp(2.2rem,4vw,3.3rem);margin:10px 0 24px;color:var(--wine)}
+h3{margin:0 0 12px;color:var(--olive)}
+section>p{max-width:610px;margin:18px auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:38px auto}
+article{border-top:1px solid var(--line);padding-top:25px}
+.travel{grid-template-columns:repeat(2,1fr);text-align:left;gap:38px}
+.muted{color:#696153;font-size:.92rem}
+details{text-align:left;border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;font-size:1.3rem}
+footer{font-size:1rem}
+@media(max-width:800px){
+nav{flex-wrap:wrap;gap:10px;padding:10px 4%;font-size:.8rem}
+nav div{order:3;width:100%;flex-wrap:wrap;gap:6px 4vw}
+header{padding:25vw 8px}
+header:before,header:after{width:55vw}
+.grid,.travel{grid-template-columns:1fr;gap:22px}
+section{padding:48px 22px}
+#count{font-size:.57rem;letter-spacing:.04em}
+#count span{padding:0 2.7vw}
+header .eyebrow:before,header .eyebrow:after{width:1.6em;margin:0 .7em}
+}
+</style>
+</head>
+<body>
+<nav>
+<a class="brand" href="#">K &amp; R</a>
+<div><a href="#wedding" data-t="wedding"></a><a href="#rsvp">RSVP</a><a href="#travel" data-t="travel"></a><a href="#faq" data-t="faq"></a></div>
+<span class="languages"><button lang="en" aria-label="English">EN</button><button lang="fr" aria-label="Français">FR</button><button lang="hu" aria-label="Magyar">HU</button></span>
+</nav>
+<header>
+<div class="eyebrow" data-t="save"></div>
+<h1>Kata <i>&amp;</i> Robin</h1>
+<p class="subtitle" data-t="celebrate"></p>
+<p class="date" data-t="date"></p>
+<p class="place" data-t="place"></p>
+<div id="count" role="timer"></div>
+<a class="button" href="#wedding" data-t="discover"></a>
+</header>
+<main>
+<section id="wedding">
+<div class="eyebrow" data-t="welcome"></div>
+<h2 data-t="wedding"></h2>
+<p data-t="intro"></p>
+<div class="grid">
+<article><h3 data-t="when"></h3><span data-t="date"></span></article>
+<article><h3 data-t="where"></h3>Ponyvaregény<br><span data-t="place"></span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=Ponyvareg%C3%A9ny+Budapest" data-t="map"></a></article>
+<article><h3 data-t="programme"></h3><span data-t="time"></span></article>
+</div>
+<p class="muted" data-t="address"></p>
+</section>
+<section id="rsvp">
+<div class="eyebrow">RSVP</div>
+<h2 data-t="join"></h2>
+<p data-t="diet"></p>
+<div id="reply"></div>
+</section>
+<section id="travel">
+<div class="eyebrow" data-t="travel"></div>
+<h2 data-t="guide"></h2>
+<div class="grid travel">
+<article><h3 data-t="flight"></h3><p data-t="flightText"></p><a href="https://www.bud.hu/en">Budapest Airport</a> · <a href="https://www.mavcsoport.hu/en">MÁV</a></article>
+<article><h3 data-t="airport"></h3><p data-t="airportText"></p><a href="https://bkk.hu/en/travel-information/airport-express/">100E Airport Express</a></article>
+<article><h3 data-t="transport"></h3><p data-t="transportText"></p><a href="https://bkk.hu/en/">BKK · BudapestGO</a></article>
+<article><h3 data-t="stay"></h3><p data-t="stayText"></p></article>
+<article><h3 data-t="visit"></h3><p data-t="visitText"></p><a href="https://www.budapestinfo.hu/">BudapestInfo</a></article>
+<article><h3 data-t="tips"></h3><p data-t="tipsText"></p></article>
+</div>
+</section>
+<section id="faq">
+<h2 data-t="faq"></h2>
+<details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+<details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+<details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+</section>
+</main>
+<footer><div class="subtitle" data-t="bye"></div>Kata &amp; Robin · 18.09.2027</footer>
+<script>
+// Add the published Google Forms respondent URL after including attendance and dietary questions.
+const formUrl = "";
+// English, French, Hungarian
+const copy = {
+  wedding: ["The wedding","Le mariage","Az esküvő"],
+  travel: ["Travel guide","Guide de voyage","Útikalauz"],
+  faq: ["FAQ","Questions fréquentes","Gyakori kérdések"],
+  save: ["Save the date","Réservez la date","Írjátok be a naptárba"],
+  celebrate: ["Wedding Celebration","Célébration de notre mariage","Esküvőnk"],
+  date: ["Saturday, 18 September 2027","Samedi 18 septembre 2027","2027. szeptember 18., szombat"],
+  place: ["Budapest, Hungary","Budapest, Hongrie","Budapest, Magyarország"],
+  discover: ["Discover the celebration","Découvrir la journée","Az ünnep részletei"],
+  welcome: ["Celebrate with us","Fêtons ensemble","Ünnepeljetek velünk"],
+  intro: ["We can’t wait to welcome our families and friends to Budapest. It means so much to us to have you here.","Nous avons hâte de réunir nos familles et nos amis à Budapest. Votre présence compte beaucoup pour nous.","Alig várjuk, hogy Budapesten köszönthessük családunkat és barátainkat. Sokat jelent nekünk, hogy velünk ünnepeltek."],
+  when: ["When","Date","Időpont"],
+  where: ["Where","Lieu","Helyszín"],
+  map: ["View on Google Maps","Voir sur Google Maps","Megnyitás a térképen"],
+  programme: ["Programme","Programme","Program"],
+  time: ["Start time and schedule to follow.","L’heure de début et le programme seront précisés bientôt.","A kezdési időpontot és a programot hamarosan megosztjuk."],
+  address: ["We’ll confirm the exact address with your invitation.","L’adresse exacte figurera sur le faire-part.","A pontos címet a meghívóban találjátok majd."],
+  join: ["Will you join us?","Serez-vous des nôtres ?","Velünk ünnepeltek?"],
+  diet: ["Please tell us whether you can attend and mention any food allergies or dietary requirements in the form.","Merci de confirmer votre présence ou votre absence dans le formulaire et de préciser vos allergies ou régimes alimentaires.","Kérjük, az űrlapon jelezzétek, hogy el tudtok-e jönni, és írjátok meg, ha van ételallergiátok vagy különleges étrendi igényetek."],
+  pending: ["The form will open with the official invitation.","Le formulaire sera disponible à l’envoi du faire-part.","Az űrlap a meghívók kiküldésekor lesz elérhető."],
+  respond: ["Reply via Google Forms","Répondre via Google Forms","Válasz a Google Űrlapon"],
+  guide: ["Welcome to Hungary","Bienvenue en Hongrie","Isten hozott Magyarországon!"],
+  flight: ["Flights & trains","Avion et train","Repülővel és vonattal"],
+  flightText: ["Search for flights to Budapest Ferenc Liszt International Airport (BUD). Coming by train? Check which Budapest station your train arrives at before booking accommodation.","Cherchez un vol pour l’aéroport international Ferenc Liszt de Budapest (BUD). En train, vérifiez votre gare d’arrivée à Budapest avant de réserver votre hébergement.","Repülővel a Budapest Liszt Ferenc Nemzetközi Repülőtérre (BUD) érkeztek. Ha vonattal jöttök, szállásfoglalás előtt nézzétek meg, melyik pályaudvarra fut be a vonat."],
+  airport: ["From the airport","Depuis l’aéroport","A repülőtérről"],
+  airportText: ["Take the 100E Airport Express to Kálvin tér or Deák Ferenc tér in the centre. Check the airport ticket rules before boarding.","Prenez le bus 100E Airport Express jusqu’à Kálvin tér ou Deák Ferenc tér, en centre-ville. Vérifiez le titre de transport requis avant de monter.","A 100E reptéri járattal a Kálvin térig vagy a Deák Ferenc térig utazhattok. Felszállás előtt ellenőrizzétek, milyen jegyre van szükség."],
+  transport: ["Getting around","Se déplacer","Közlekedés"],
+  transportText: ["Use BudapestGO to plan metro, tram and bus journeys and buy tickets. Save your accommodation address for the ride home.","Avec BudapestGO, préparez vos trajets en métro, tram et bus et achetez vos billets. Enregistrez l’adresse de votre hébergement pour le retour.","A BudapestGO alkalmazással metróra, villamosra és buszra is tervezhettek útvonalat és vásárolhattok jegyet. Mentsétek el a szállás címét a visszaútra."],
+  stay: ["Where to stay","Où dormir","Szállás"],
+  stayText: ["For a first visit, look near Deák Ferenc tér in District V for easy sightseeing and airport access. For cafés and restaurants, try Districts VI and VII. Hotel suggestions will follow.","Pour une première visite, cherchez près de Deák Ferenc tér, dans le 5ᵉ arrondissement, pratique pour les visites et l’aéroport. Pour les cafés et restaurants, pensez aux 6ᵉ et 7ᵉ. Nos suggestions d’hôtels suivront.","Városnézéshez és a reptéri buszhoz az V. kerületet, a Deák Ferenc tér környékét ajánljuk. Ha kávézók és éttermek közelében laknátok, nézzetek körül a VI. és VII. kerületben. Szállodákat később ajánlunk."],
+  visit: ["A day in Budapest","Une journée à Budapest","Egy nap Budapesten"],
+  visitText: ["Start at Fisherman’s Bastion for views of Parliament, then stroll through the Castle District. End the day at a thermal bath. With an extra day, explore Szentendre by the Danube.","Admirez le Parlement depuis le Bastion des pêcheurs, puis flânez dans le quartier du château. Terminez aux bains thermaux. Un jour de plus ? Découvrez Szentendre au bord du Danube.","A Halászbástyáról nézzétek meg a Parlamentet, majd sétáljatok a Várnegyedben. Zárjátok a napot egy termálfürdőben. Ha van még egy napotok, kiránduljatok Szentendrére!"],
+  tips: ["Practical tips","Conseils pratiques","Hasznos tudnivalók"],
+  tipsText: ["Hungary uses the forint (HUF). Cards are widely accepted. A little Hungarian goes a long way – “köszönöm” means “thank you”. Pack a light jacket for September evenings.","La monnaie est le forint hongrois (HUF). La carte est largement acceptée. En hongrois, « köszönöm » veut dire « merci ». Prévoyez une veste légère pour les soirées de septembre.","A helyi pénznem a forint (HUF). A legtöbb helyen kártyával is fizethettek. A szeptemberi estékre hozzatok egy könnyű kabátot."],
+  q1: ["What should I wear?","Quelle tenue prévoir ?","Milyen öltözéket ajánlotok?"],
+  a1: ["We’ll share the dress code with the invitation.","Le faire-part précisera la tenue souhaitée.","Az öltözékről a meghívóban írunk majd."],
+  q2: ["How do I mention an allergy?","Comment signaler une allergie ?","Hol jelezhetem az ételallergiámat?"],
+  a2: ["Please include allergies and dietary needs for each guest in your RSVP.","Indiquez les allergies et les besoins alimentaires de chaque invité dans votre réponse.","A válaszűrlapon minden vendégnél jelezzétek az ételallergiát és az étrendi igényeket."],
+  q3: ["When should I reply?","Quand faut-il répondre ?","Meddig kell visszajelezni?"],
+  a3: ["The RSVP deadline will be on your invitation.","La date limite de réponse figurera sur le faire-part.","A válaszadás határidejét a meghívóban találjátok majd."],
+  bye: ["See you in Budapest!","À bientôt à Budapest !","Találkozunk Budapesten!"],
+  units: [["Days","Hours","Minutes","Seconds"],["Jours","Heures","Minutes","Secondes"],["Nap","Óra","Perc","Másodperc"]],
+  today: ["Today’s the day!","C’est le grand jour !","Ma van a nagy nap!"],
+  after: ["Thank you for celebrating with us!","Merci d’avoir fêté ce jour avec nous !","Köszönjük, hogy velünk ünnepeltetek!"]
+};
+const languages = ["en","fr","hu"];
+let language;
+const t = key => copy[key][languages.indexOf(language)];
+const timer = document.querySelector("#count");
+const midnight = Date.parse("2027-09-18T00:00:00+02:00");
+function tick() {
+  const ms = midnight - Date.now();
+  if (ms <= 0) {
+    timer.textContent = t(ms > -86400000 ? "today" : "after");
+    return;
+  }
+  const seconds = Math.ceil(ms / 1000);
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+    Math.floor(seconds / 60) % 60, seconds % 60];
+  timer.querySelectorAll("b").forEach((el,i) => {
+    el.textContent = String(values[i]).padStart(2,"0");
+  });
+}
+function translate(lang) {
+  language = languages.includes(lang) ? lang : "en";
+  document.documentElement.lang = language;
+  document.title = "Kata & Robin | " + t("date");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll("button").forEach(el => el.setAttribute("aria-pressed", el.lang === language));
+  const reply = document.createElement(formUrl ? "a" : "p");
+  reply.className = formUrl ? "button" : "muted";
+  if (formUrl) reply.href = formUrl;
+  reply.textContent = t(formUrl ? "respond" : "pending");
+  document.querySelector("#reply").replaceChildren(reply);
+  timer.innerHTML = t("units").map(unit => "<span><b></b>" + unit + "</span>").join("");
+  tick();
+}
+document.querySelectorAll("button").forEach(button => button.onclick = () => {
+  translate(button.lang);
+  try { localStorage.setItem("weddingLang", language); } catch {}
+});
+let preferred;
+try { preferred = localStorage.getItem("weddingLang"); } catch {}
+translate(preferred);
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
