@@ -137,6 +137,17 @@ dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78
   #prev{left:calc(50% - 62px)}
   #next{right:calc(50% - 62px)}
 }
+.topics{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 28px;margin-bottom:20px}
+.topics a{padding:10px 0}
+#food,#history{text-align:left;padding-block:32px}
+#food h3,#history h3{font-size:2rem;color:var(--wine);margin-bottom:22px}
+.tastes{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.tastes h4,#history span{font:italic 1.35rem Georgia,serif;color:var(--rust);margin:0}
+.tastes p{margin:8px 0 0}
+#history{border-bottom:1px solid var(--line)}
+#history div{display:grid;grid-template-columns:140px 1fr;gap:8px;margin-top:24px}
+#history p{margin:0;max-width:70ch}
+@media(max-width:650px){.tastes,#history div{grid-template-columns:1fr}.tastes{gap:20px}}
 </style>
 </head>
 <body>
@@ -195,14 +206,28 @@ dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78
 </section>
 <section id="explore">
 <h2 data-t="explore"></h2>
+<div class="topics"><a href="#food" data-t="food"></a><a href="#history" data-t="history"></a></div>
+<article id="food">
+<h3 data-t="food"></h3>
+<div class="tastes">
+<div><h4 data-t="eat"></h4><p data-t="eatText"></p></div>
+<div><h4 data-t="drink"></h4><p data-t="drinkText"></p></div>
+</div>
+</article>
+<article id="history">
+<h3 data-t="history"></h3>
+<div><span>1000</span><p data-t="early"></p></div>
+<div><span>1541</span><p data-t="baths"></p></div>
+<div><span>1867</span><p data-t="empire"></p></div>
+<div><span>1956–1989</span><p data-t="modern"></p></div>
+</article>
 <details open><summary data-t="walk"></summary><p data-t="walkText"></p>
 <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Orsz%C3%A1gh%C3%A1z%20Budapest%2C%20Hungary" data-t="parliament"></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Sz%C3%A9chenyi%20L%C3%A1nch%C3%ADd%20Budapest%2C%20Hungary" data-t="bridge"></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Budav%C3%A1ri%20Palota%20Budapest%2C%20Hungary" data-t="castle"></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Hal%C3%A1szb%C3%A1stya%20Budapest%2C%20Hungary" data-t="bastion"></a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Citadella%20Budapest%2C%20Hungary" data-t="citadel"></a></div></details>
-<details><summary data-t="food"></summary><p data-t="foodText"></p>
-</details>
+
 <details><summary data-t="lake"></summary><p data-t="lakeText"></p>
 <div class="maps"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tagore%20s%C3%A9t%C3%A1ny%20Balatonf%C3%BCred%2C%20Hungary" >Balatonfüred · Tagore</a>
 <a href="https://www.google.com/maps/search/?api=1&amp;query=Tihanyi%20Benc%C3%A9s%20Ap%C3%A1ts%C3%A1g%2C%20Hungary" >Tihany · Apátság</a>
@@ -233,6 +258,16 @@ dialog output{top:16px;left:16px;font:15px system-ui;border-radius:26px;width:78
 const formUrl = "";
 // English, French, Hungarian
 const copy = {
+  food: ["Food & drinks","Cuisine et boissons","Ételek és italok"],
+  eat: ["What to eat","À déguster","Ételek"],
+  drink: ["What to drink","À boire","Italok"],
+  eatText: ["For lunch, try gulyás, a hearty soup with beef, vegetables and paprika. At a market, look for lángos, hot fried dough topped with garlic, sour cream and grated cheese.","À midi, goûtez au gulyás, une soupe généreuse au bœuf, aux légumes et au paprika. Au marché, cherchez le lángos, une pâte frite garnie d’ail, de crème aigre et de fromage râpé.","Ebédre jól fog esni egy tányér marhahúsos, zöldséges gulyásleves. A piacon kóstoljátok meg a fokhagymás, sajtos-tejfölös lángost."],
+  drinkText: ["Try a fröccs, wine topped up with soda water. For something alcohol-free, ask for bodzaszörp, a refreshing elderflower cordial served with still or sparkling water.","Goûtez au fröccs, un mélange de vin et d’eau gazeuse. Pour une boisson sans alcool, demandez un bodzaszörp, un sirop de fleurs de sureau allongé d’eau plate ou pétillante.","Kóstoljatok meg egy hideg fröccsöt, azaz szódával hígított bort. Ha inkább alkoholmentes frissítőt innátok, kérjetek egy pohár bodzaszörpöt vízzel vagy szódával."],
+  history: ["A short history of Hungary","Petite histoire de la Hongrie","Magyarország rövid története"],
+  early: ["Around the year 1000, Stephen I became Hungary’s first king and established a Christian kingdom. Today, the basilica in central Pest bears his name.","Vers l’an 1000, Étienne Ier devint le premier roi de Hongrie et fonda un royaume chrétien. La basilique au cœur de Pest porte aujourd’hui son nom.","Az ezredforduló táján I. István lett Magyarország első királya, és megalapította a keresztény magyar királyságot. A pesti Szent István-bazilika ma is az ő nevét viseli."],
+  baths: ["In the 16th century, Buda came under Ottoman rule. You can still bathe beneath the dome of the Rudas Baths, a reminder of that era on the banks of the Danube.","Au XVIᵉ siècle, Buda passa sous domination ottomane. Au bord du Danube, on peut encore se baigner sous la coupole des bains Rudas, témoin de cette époque.","A 16. században Buda oszmán uralom alá került. A Duna partján ma is megmártózhattok a Rudas fürdő török kori kupolája alatt."],
+  empire: ["The 1867 Compromise created the dual monarchy of Austria-Hungary. Six years later, Buda, Óbuda and Pest united to form Budapest.","Le compromis de 1867 donna naissance à la double monarchie austro-hongroise. Six ans plus tard, Buda, Óbuda et Pest s’unirent pour former Budapest.","Az 1867-es kiegyezéssel létrejött az Osztrák–Magyar Monarchia. Hat évvel később Buda, Óbuda és Pest egyesítésével megszületett Budapest."],
+  modern: ["On 23 October 1956, Hungarians rose up against Soviet domination. Soviet troops crushed the revolution. On the same day 33 years later, Hungary proclaimed a republic as it returned to multiparty democracy.","Le 23 octobre 1956, les Hongrois se soulevèrent contre la domination soviétique. Les troupes soviétiques écrasèrent la révolution. Trente-trois ans jour pour jour après le soulèvement, la Hongrie proclama la République et renoua avec le multipartisme.","1956. október 23-án forradalom tört ki a szovjet uralom ellen. A forradalmat a szovjet hadsereg leverte. Harminchárom évvel később, 1989. október 23-án, a többpárti demokráciához való visszatérés idején kikiáltották a Magyar Köztársaságot."],
   close: ["Close","Fermer","Bezárás"],
   prev: ["Previous photo","Photo précédente","Előző kép"],
   next: ["Next photo","Photo suivante","Következő kép"],
@@ -253,7 +288,7 @@ const copy = {
   bye: ["We can’t wait to make new memories with you in Budapest!","Nous avons hâte de partager de nouveaux souvenirs avec vous à Budapest !","Alig várjuk, hogy újabb közös emlékeket szerezzünk Budapesten!"],
   love: ["With love,","Avec toute notre affection,","Szeretettel,"],
   facts: ["Did you know?","Le saviez-vous ?","Tudtátok?"],
-  factsText: ["Budapest was born in 1873 when Buda, Óbuda and Pest joined together. The Danube separates the hills of Buda from the flatter streets of Pest. The Hungarian name for the country is Magyarország.","Budapest est née en 1873 de la réunion de Buda, Óbuda et Pest. Le Danube sépare les collines de Buda des rues plus planes de Pest. En hongrois, la Hongrie se dit « Magyarország ».","Budapest 1873-ban Buda, Óbuda és Pest egyesítésével jött létre. A Duna egyik oldalán a budai dombok emelkednek, a másikon a pesti síkság terül el."],
+  factsText: ["The Danube separates the hills of Buda from the flatter streets of Pest. The Hungarian name for Hungary is Magyarország, and the river is called the Duna.","Le Danube sépare les collines de Buda des rues plus planes de Pest. En hongrois, la Hongrie se dit « Magyarország » et le Danube « Duna ».","A Duna egyik oldalán a budai dombok emelkednek, a másikon a pesti síkság terül el. A folyó neve németül Donau, szlovákul Dunaj."],
   walk: ["Budapest on foot","Budapest à pied","Budapesti séták"],
   walkText: ["Start on the Pest riverbank by Parliament. Cross the Chain Bridge and head uphill to Buda Castle, then walk north to Fisherman’s Bastion for a view back across the river. Save Gellért Hill and the Citadel for a separate walk.","Partez du Parlement, côté Pest. Traversez le pont des Chaînes et montez au château de Buda. Continuez vers le nord jusqu’au Bastion des pêcheurs pour admirer la rive opposée. Gardez le mont Gellért et la Citadelle pour une autre promenade.","Induljatok a pesti rakpartról a Parlament mellől. A Lánchídon átkelve sétáljatok fel a Budavári Palotához, majd tovább a Halászbástyáig, ahonnan visszanézhettek Pestre. A Gellért-hegyet és a Citadellát érdemes külön sétára hagyni."],
   parliament: ["Parliament","Parlement","Országház"],
@@ -261,8 +296,6 @@ const copy = {
   castle: ["Buda Castle","Château de Buda","Budavári Palota"],
   bastion: ["Fisherman’s Bastion","Bastion des pêcheurs","Halászbástya"],
   citadel: ["Citadel","Citadelle","Citadella"],
-  food: ["What to eat & drink","À table et dans les verres","Mit érdemes megkóstolni?"],
-  foodText: ["For lunch, try gulyás, a hearty soup with beef, vegetables and paprika. At a market, look for lángos, hot fried dough topped with garlic, sour cream and grated cheese. For a drink, try a fröccs (wine with soda water) or a refreshing alcohol-free bodzaszörp (elderflower cordial diluted with water).","À midi, goûtez au gulyás, une soupe généreuse au bœuf, aux légumes et au paprika. Au marché, cherchez le lángos, une pâte frite garnie d’ail, de crème aigre et de fromage râpé. À boire, essayez un fröccs (vin et eau gazeuse) ou un bodzaszörp sans alcool (sirop de fleurs de sureau allongé d’eau).","Ebédre jól fog esni egy tányér marhahúsos, zöldséges gulyásleves. A piacon kóstoljátok meg a fokhagymás, sajtos-tejfölös lángost. Mellé jöhet egy hideg fröccs vagy egy pohár szódával hígított bodzaszörp."],
   lake: ["A day at Lake Balaton","Une journée au lac Balaton","Egy nap a Balatonnál"],
   lakeText: ["If you have an extra day, head to the north shore of Lake Balaton. Start under the trees on the Tagore Promenade in Balatonfüred. Continue to the Tihany peninsula for lake views by the abbey, then take a quieter walk by the Inner Lake.","Si vous avez une journée de plus, partez sur la rive nord du lac Balaton. Flânez sous les arbres de la promenade Tagore à Balatonfüred. Sur la presqu’île de Tihany, admirez le lac depuis l’abbaye, puis baladez-vous au calme au bord du lac intérieur.","Ha van még egy napotok, irány a Balaton északi partja! Kezdjétek a sétát Balatonfüreden, a Tagore sétány fái alatt. Tihanyban az apátság mellől gyönyörködjetek a balatoni panorámában, majd sétáljatok le a Belső-tóhoz."],
   lakeGuide: ["More around Balaton","Autour du Balaton","További balatoni ötletek"],
